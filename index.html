@@ -583,16 +583,66 @@
           type="button"
           data-image-src="images/explore/paintings-1600.jpg"
           data-image-alt="Painting collection"
-          aria-label="Expand image: Painting collection"
+          aria-label="Expand paintings: a collection and four individual paintings"
         >
+          <!-- Paintings: the collection is the cover; the hidden images
+               are the individual paintings. Opening the card shows the
+               first image in this list (the saris), with a thumbnail
+               switcher for the rest (data-photo). -->
           <span class="carousel-card-media">
             <img
+              src="images/explore/painting-saris-600.jpg"
+              data-full="images/explore/painting-saris-1600.jpg"
+              alt="Painting: a woman walking among hanging saris in warm evening light"
+              data-photo
+              hidden
+              loading="lazy"
+              decoding="async"
+              width="1974"
+              height="2544"
+            >
+            <img
               src="images/explore/paintings-600.jpg"
+              data-full="images/explore/paintings-1600.jpg"
               alt="Painting collection"
+              data-photo
               loading="lazy"
               decoding="async"
               width="600"
               height="591"
+            >
+            <img
+              src="images/explore/painting-portrait-600.jpg"
+              data-full="images/explore/painting-portrait-1600.jpg"
+              alt="Painting: a toddler looking up, against a bright blue background"
+              data-photo
+              hidden
+              loading="lazy"
+              decoding="async"
+              width="1652"
+              height="2072"
+            >
+            <img
+              src="images/explore/painting-pani-puri-600.jpg"
+              data-full="images/explore/painting-pani-puri-1600.jpg"
+              alt="Painting: pani puri on a silver plate with mint"
+              data-photo
+              hidden
+              loading="lazy"
+              decoding="async"
+              width="1410"
+              height="1982"
+            >
+            <img
+              src="images/explore/painting-hummingbird-600.jpg"
+              data-full="images/explore/painting-hummingbird-1600.jpg"
+              alt="Painting: a hummingbird at yellow flowers on a teal background"
+              data-photo
+              hidden
+              loading="lazy"
+              decoding="async"
+              width="1520"
+              height="1906"
             >
           </span>
           <span class="card-label">Paintings</span>

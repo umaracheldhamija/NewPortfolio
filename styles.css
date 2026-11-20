@@ -2350,6 +2350,9 @@ body.intro-active .hero-content {
   display: block;
 }
 
+/* Images listed only for a card's gallery stay out of the card */
+.carousel-card img[hidden] { display: none; }
+
 /* Photography: two photos share one card, stacked */
 .carousel-card-media--pair {
   display: flex;
@@ -2806,6 +2809,7 @@ body.intro-active .hero-content {
 /* Switcher under a photo from a card that holds several */
 .exploration-modal-thumbs {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: var(--sp-3);
   margin-top: var(--sp-4);

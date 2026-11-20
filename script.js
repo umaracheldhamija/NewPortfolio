@@ -1813,7 +1813,8 @@ function setupExplorationGallery() {
       btn.className = 'exploration-thumb';
       btn.setAttribute('aria-label', `Show ${photo.alt.toLowerCase()}`);
       const img = document.createElement('img');
-      img.src = (photo.dataset.full || photo.getAttribute('src'));
+      // Thumbnails use the small card image, not the full-size file.
+      img.src = photo.getAttribute('src');
       img.alt = '';
       btn.appendChild(img);
       btn.addEventListener('click', () => show(index));
@@ -1821,7 +1822,10 @@ function setupExplorationGallery() {
     });
     thumbs.hidden = false;
 
-    show(Math.max(photos.indexOf(picked), 0));
+    // A card that shows one cover (Paintings) opens on the first photo
+    // in its list; a card that shows several opens on the one clicked.
+    const shown = photos.filter(photo => !photo.hidden);
+    show(shown.length > 1 ? Math.max(photos.indexOf(picked), 0) : 0);
     openModal('exploration-image-modal', trigger);
   };
 
