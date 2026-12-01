@@ -259,7 +259,7 @@
           <span>View Case Studies</span>
           <i class="fas fa-arrow-down" aria-hidden="true"></i>
         </a>
-        <a href="Uma_Dhamija_Resume.pdf?v=20261111" class="btn btn-secondary" download aria-label="Download resume (PDF)">
+        <a href="Uma_Dhamija_Resume.pdf?v=20261201" class="btn btn-secondary" download aria-label="Download resume (PDF)">
           <span>Download Resume</span>
           <i class="fas fa-download" aria-hidden="true"></i>
         </a>
@@ -581,21 +581,20 @@
         <button
           class="carousel-card exploration-trigger active"
           type="button"
-          data-image-src="images/explore/paintings-1600.jpg"
-          data-image-alt="Painting collection"
-          aria-label="Expand paintings: a collection and four individual paintings"
+          data-image-src="images/explore/painting-saris-1600.jpg"
+          data-image-alt="Paintings"
+          aria-label="Open paintings: four individual paintings and a collection"
         >
-          <!-- Paintings: the collection is the cover; the hidden images
-               are the individual paintings. Opening the card shows the
-               first image in this list (the saris), with a thumbnail
-               switcher for the rest (data-photo). -->
+          <!-- Paintings: the saris painting is the cover; the hidden
+               images are the rest of the set. Opening the card shows
+               them all as a gallery wall (data-photo;
+               setupExplorationGallery in script.js). -->
           <span class="carousel-card-media">
             <img
               src="images/explore/painting-saris-600.jpg"
               data-full="images/explore/painting-saris-1600.jpg"
               alt="Painting: a woman walking among hanging saris in warm evening light"
               data-photo
-              hidden
               loading="lazy"
               decoding="async"
               width="1974"
@@ -606,6 +605,7 @@
               data-full="images/explore/paintings-1600.jpg"
               alt="Painting collection"
               data-photo
+              hidden
               loading="lazy"
               decoding="async"
               width="600"
@@ -704,8 +704,8 @@
           </span>
           <span class="card-label">Diptychs</span>
         </button>
-        <!-- Photography: two photos in one card. Opening it shows the
-             photo that was clicked, with a switcher for the other
+        <!-- Photography: two photos in one card. Opening it shows both
+             as a gallery wall, like Paintings
              (data-photo; setupExplorationGallery in script.js). -->
         <button
           class="carousel-card exploration-trigger"
@@ -740,9 +740,14 @@
           <span class="card-label">Photography</span>
         </button>
       </div>
-      <button class="carousel-btn prev-btn" type="button" aria-label="Previous">&#8249;</button>
-      <button class="carousel-btn next-btn" type="button" aria-label="Next">&#8250;</button>
-      <div class="carousel-dots" role="tablist" aria-label="Exploration slides"></div>
+      <!-- Same controls as the Writings deck: arrows either side of
+           the dots (a "2 / 5" count on phones). -->
+      <div class="deck-controls carousel-controls">
+        <button class="deck-btn prev-btn" type="button" aria-label="Previous exploration">&#8249;</button>
+        <div class="deck-dots carousel-dots" role="tablist" aria-label="Exploration slides"></div>
+        <p class="deck-count carousel-count" aria-live="polite"></p>
+        <button class="deck-btn next-btn" type="button" aria-label="Next exploration">&#8250;</button>
+      </div>
     </div>
   </section>
 
@@ -1123,8 +1128,16 @@
       <h2 id="exploration-image-title">Exploration</h2>
       <img id="exploration-modal-image" class="exploration-modal-image" src="" alt="" loading="lazy" decoding="async" width="1200" height="1200">
       <p id="exploration-modal-caption" class="exploration-modal-caption"></p>
-      <!-- Filled when a card holds more than one photo -->
-      <div class="exploration-modal-thumbs" id="exploration-modal-thumbs" role="group" aria-label="Photos" hidden></div>
+      <!-- A card that holds more than one image opens as a gallery
+           wall of all of them; picking one shows it large, with
+           previous/next and a way back to the wall. -->
+      <div class="exploration-wall" id="exploration-modal-wall" role="group" aria-label="All images" hidden></div>
+      <div class="deck-controls exploration-modal-nav" id="exploration-modal-nav" hidden>
+        <button class="deck-btn" type="button" data-gallery="prev" aria-label="Previous image">&#8249;</button>
+        <p class="deck-count" aria-live="polite"></p>
+        <button class="deck-btn" type="button" data-gallery="next" aria-label="Next image">&#8250;</button>
+        <button class="exploration-back" type="button" data-gallery="wall">View all</button>
+      </div>
     </div>
   </div>
 

@@ -74,7 +74,8 @@ const dom = {
   explorationTriggers: [...document.querySelectorAll('.exploration-trigger')],
   explorationModalImage: document.getElementById('exploration-modal-image'),
   explorationModalCaption: document.getElementById('exploration-modal-caption'),
-  explorationModalThumbs: document.getElementById('exploration-modal-thumbs'),
+  explorationModalWall: document.getElementById('exploration-modal-wall'),
+  explorationModalNav: document.getElementById('exploration-modal-nav'),
   projectImages:    [...document.querySelectorAll('.project-page .case-img, .project-page .kindred-hero-banner img, .project-page .case-hero-banner img, .project-page .case-hero-banner--breakout img, .project-page .project-image, .project-page .process-grid img')],
   sections:         [...document.querySelectorAll('section[id]')],
 };
@@ -1613,10 +1614,12 @@ function closeModal(modal) {
     dom.explorationModalImage.removeAttribute('src');
     dom.explorationModalImage.alt = '';
     if (dom.explorationModalCaption) dom.explorationModalCaption.textContent = '';
-    if (dom.explorationModalThumbs) {
-      dom.explorationModalThumbs.innerHTML = '';
-      dom.explorationModalThumbs.hidden = true;
+    dom.explorationModalImage.hidden = false;
+    if (dom.explorationModalWall) {
+      dom.explorationModalWall.innerHTML = '';
+      dom.explorationModalWall.hidden = true;
     }
+    if (dom.explorationModalNav) dom.explorationModalNav.hidden = true;
   }
 
   if (modal.id === 'project-image-modal') {
@@ -1643,6 +1646,7 @@ function setupCarousel(carouselElement, cardSelector, onCardClick) {
   const prevBtn = carouselElement?.querySelector('.prev-btn');
   const nextBtn = carouselElement?.querySelector('.next-btn');
   const dots = carouselElement?.querySelector('.carousel-dots');
+  const count = carouselElement?.querySelector('.carousel-count');
   const cards = [...carouselElement.querySelectorAll(cardSelector)];
 
   if (!carouselElement || !track || !dots || !cards.length) return;
@@ -1695,6 +1699,9 @@ function setupCarousel(carouselElement, cardSelector, onCardClick) {
       dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
       dot.setAttribute('tabindex', isActive ? '0' : '-1');
     });
+
+    // "2 / 5", shown on phones in place of the dots (as in Writings)
+    if (count) count.textContent = `${activeIndex + 1} / ${cards.length}`;
   };
 
   dots.innerHTML = '';
@@ -1702,7 +1709,7 @@ function setupCarousel(carouselElement, cardSelector, onCardClick) {
     const label = card.getAttribute('data-image-alt') ?? card.getAttribute('aria-label') ?? `Item ${index + 1}`;
     const dot = document.createElement('button');
     dot.type = 'button';
-    dot.className = 'carousel-dot';
+    dot.className = 'deck-dot';
     dot.setAttribute('role', 'tab');
     dot.setAttribute('aria-label', `Go to ${label}`);
     dot.addEventListener('click', () => setActiveIndex(index));
@@ -1794,45 +1801,100 @@ function setupExplorationGallery() {
     return;
   }
 
-  // A card with several photos (Photography) opens on the one that was
-  // clicked, with a row of thumbnails to switch between them.
-  const openPhotoSet = (trigger, photos, event) => {
-    const thumbs = dom.explorationModalThumbs;
-    const picked = event?.target?.closest?.('[data-photo]');
-    const show = (index) => {
-      dom.explorationModalImage.src = (photos[index].dataset.full || photos[index].getAttribute('src'));
-      dom.explorationModalImage.alt = photos[index].alt;
-      if (dom.explorationModalCaption) dom.explorationModalCaption.textContent = photos[index].alt;
-      [...thumbs.children].forEach((b, i) => b.setAttribute('aria-pressed', i === index ? 'true' : 'false'));
-    };
+  // A card with several images (Paintings, Photography) opens as a
+  // gallery wall of all of them. Picking one shows it large, with
+  // previous/next (buttons, arrow keys, swipe) and a way back.
+  const wall = dom.explorationModalWall;
+  const nav = dom.explorationModalNav;
+  const image = dom.explorationModalImage;
+  const modal = document.getElementById('exploration-image-modal');
+  const navCount = nav?.querySelector('.deck-count');
+  let set = [];      // the images of the card that is open
+  let current = 0;   // the one last shown large
 
-    thumbs.innerHTML = '';
+  const viewingOne = () => modal?.classList.contains('active') && nav && !nav.hidden;
+
+  const showOne = (index) => {
+    current = (index + set.length) % set.length;
+    const photo = set[current];
+    image.src = photo.dataset.full || photo.getAttribute('src');
+    image.alt = photo.alt;
+    if (dom.explorationModalCaption) dom.explorationModalCaption.textContent = photo.alt;
+    if (navCount) navCount.textContent = `${current + 1} / ${set.length}`;
+    wall.hidden = true;
+    image.hidden = false;
+    nav.hidden = false;
+  };
+
+  const showWall = () => {
+    nav.hidden = true;
+    image.hidden = true;
+    image.removeAttribute('src');
+    wall.hidden = false;
+    wall.children[current]?.focus();
+  };
+
+  const openPhotoSet = (trigger, photos) => {
+    set = photos;
+    current = 0;
+    wall.innerHTML = '';
+    wall.classList.toggle('is-pair', photos.length < 3);
     photos.forEach((photo, index) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'exploration-thumb';
-      btn.setAttribute('aria-label', `Show ${photo.alt.toLowerCase()}`);
+      btn.className = 'exploration-wall-item';
+      btn.setAttribute('aria-label', `View ${photo.alt.toLowerCase()}`);
       const img = document.createElement('img');
-      // Thumbnails use the small card image, not the full-size file.
+      // The wall uses the small card image, not the full-size file.
       img.src = photo.getAttribute('src');
       img.alt = '';
+      img.width = photo.getAttribute('width');
+      img.height = photo.getAttribute('height');
       btn.appendChild(img);
-      btn.addEventListener('click', () => show(index));
-      thumbs.appendChild(btn);
+      btn.addEventListener('click', () => {
+        showOne(index);
+        nav.querySelector('[data-gallery="next"]')?.focus();
+      });
+      wall.appendChild(btn);
     });
-    thumbs.hidden = false;
 
-    // A card that shows one cover (Paintings) opens on the first photo
-    // in its list; a card that shows several opens on the one clicked.
-    const shown = photos.filter(photo => !photo.hidden);
-    show(shown.length > 1 ? Math.max(photos.indexOf(picked), 0) : 0);
+    nav.hidden = true;
+    image.hidden = true;
+    wall.hidden = false;
     openModal('exploration-image-modal', trigger);
   };
 
+  nav?.addEventListener('click', (event) => {
+    const action = event.target.closest('[data-gallery]')?.dataset.gallery;
+    if (action === 'prev') showOne(current - 1);
+    if (action === 'next') showOne(current + 1);
+    if (action === 'wall') showWall();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (!viewingOne()) return;
+    if (event.key === 'ArrowLeft') { event.preventDefault(); showOne(current - 1); }
+    if (event.key === 'ArrowRight') { event.preventDefault(); showOne(current + 1); }
+  });
+
+  let swipeX = 0;
+  let swipeY = 0;
+  image.addEventListener('touchstart', (event) => {
+    swipeX = event.changedTouches[0].clientX;
+    swipeY = event.changedTouches[0].clientY;
+  }, { passive: true });
+  image.addEventListener('touchend', (event) => {
+    if (!viewingOne()) return;
+    const dx = event.changedTouches[0].clientX - swipeX;
+    const dy = event.changedTouches[0].clientY - swipeY;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    showOne(dx < 0 ? current + 1 : current - 1);
+  }, { passive: true });
+
   const openExplorationImage = (trigger, event) => {
     const photos = [...trigger.querySelectorAll('[data-photo]')];
-    if (photos.length > 1 && dom.explorationModalThumbs) {
-      openPhotoSet(trigger, photos, event);
+    if (photos.length > 1 && wall && nav) {
+      openPhotoSet(trigger, photos);
       return;
     }
 
@@ -2561,7 +2623,7 @@ function setupContactQuotes() {
    up its close button and backdrop.
    ============================================ */
 
-const RESUME_PDF_URL = '/Uma_Dhamija_Resume.pdf?v=20261111';
+const RESUME_PDF_URL = '/Uma_Dhamija_Resume.pdf?v=20261201';
 
 // Whether this browser can show the PDF inside the modal. Where it
 // can't, the modal offers Open Resume (new tab) beside Download.
