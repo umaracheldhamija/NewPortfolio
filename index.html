@@ -202,6 +202,8 @@
         <li><a href="#explorations">Explorations</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><button type="button" class="nav-resume-btn" data-action="view-resume">Resume</button></li>
+        <!-- Phones: bottle mode lives in the menu (no room for a fourth icon) -->
+        <li class="nav-bottle-item"><button type="button" class="nav-resume-btn" data-action="bottle-mode" aria-haspopup="dialog">Bottle mode</button></li>
       </ul>
       <!-- Theme, motion and text size (setupAccessibilityControls in script.js) -->
       <div class="accessibility-controls" role="group" aria-label="Display settings">
@@ -216,6 +218,16 @@
         <button class="control-btn" id="text-size-toggle" title="Increase text size" aria-label="Increase text size">
           <i class="fas fa-text-height" aria-hidden="true"></i>
           <span class="control-label">Text size</span>
+        </button>
+        <!-- Bottle mode: an opt-in easter egg. Its files load only when
+             this is pressed (setupBottleMode in script.js, js/bottle.js) -->
+        <button class="control-btn bottle-toggle" type="button" data-action="bottle-mode" aria-haspopup="dialog" title="Bottle mode: shake out a piece of my work" aria-label="Bottle mode">
+          <svg class="bottle-icon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false">
+            <path d="M10 2.75h4M10.6 2.75v4.1c0 .75-.33 1.45-.9 1.93l-1.35 1.13A3.2 3.2 0 0 0 7.2 12.4v6.35a2.5 2.5 0 0 0 2.5 2.5h4.6a2.5 2.5 0 0 0 2.5-2.5V12.4a3.2 3.2 0 0 0-1.15-2.49L14.3 8.78a2.5 2.5 0 0 1-.9-1.93V2.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="bottle-icon-spark" d="M12 12.4l.62 1.48 1.48.62-1.48.62L12 16.6l-.62-1.48-1.48-.62 1.48-.62z" fill="currentColor"/>
+            <circle class="bottle-icon-spark" cx="13.9" cy="18.3" r=".7" fill="currentColor"/>
+          </svg>
+          <span class="control-label">Bottle mode</span>
         </button>
       </div>
     </div>

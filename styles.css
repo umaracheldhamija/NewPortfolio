@@ -5711,3 +5711,55 @@ body[data-project="electric-scooters"] .tilt-card:hover {
     transform: translateY(12px);
   }
 }
+
+/* ============================================
+   BOTTLE MODE TOGGLE AND SITE TOAST
+   The bottle itself is styled in css/bottle.css, which loads only
+   when the toggle is pressed (setupBottleMode in script.js).
+   ============================================ */
+
+.control-btn > svg { position: relative; z-index: 1; }
+
+.bottle-toggle .bottle-icon-spark { transition: opacity var(--dur-base) ease, transform var(--dur-base) var(--ease-spring); transform-origin: 12px 14.5px; }
+.bottle-toggle:hover .bottle-icon-spark { transform: scale(1.25); }
+.bottle-toggle.is-loading .bottle-icon-spark { animation: bottle-icon-glint 0.9s ease-in-out infinite alternate; }
+
+@keyframes bottle-icon-glint {
+  from { opacity: 0.35; }
+  to   { opacity: 1; }
+}
+
+/* The phone menu carries "Bottle mode" instead of the icon */
+.nav-bottle-item { display: none; }
+
+@media (max-width: 768px) {
+  .bottle-toggle { display: none; }
+  .nav-bottle-item { display: list-item; }
+}
+
+.site-toast {
+  position: fixed;
+  left: 50%;
+  bottom: var(--sp-6, 1.5rem);
+  z-index: 10600;
+  max-width: min(440px, calc(100% - 2rem));
+  margin: 0;
+  padding: 0.8rem 1.1rem;
+  border-radius: var(--r-lg);
+  background: var(--text);
+  color: var(--bg);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  box-shadow: var(--shadow-card);
+  transform: translate(-50%, 12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-base), transform var(--t-base);
+}
+
+.site-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bottle-toggle.is-loading .bottle-icon-spark { animation: none; }
+  .site-toast { transition: none; }
+}
