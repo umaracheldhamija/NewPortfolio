@@ -171,7 +171,7 @@ function runBackgroundLoop(now) {
   // Skip rendering effects on mobile, quiet mode, or system reduced-motion,
   // and while a page transition is running (index.html sets the flag) so
   // the card-to-story morph gets the whole frame budget.
-  if (!state.quietMode && !state.reducedMotion && window.innerWidth >= 768 && !window.__vtRunning) {
+  if (!state.quietMode && !state.reducedMotion && window.innerWidth >= 768 && !window.__vtRunning && !window.__bottleOpen) {
     const easing = 0.12;
     state.reveal.x += (state.target.x - state.reveal.x) * easing;
     state.reveal.y += (state.target.y - state.reveal.y) * easing;
@@ -865,7 +865,7 @@ function setupWaterWake() {
   let calmFrames = 0;
   const isDark = () => dom.html.getAttribute('data-theme') === 'dark';
   function frame() {
-    if (state.quietMode || document.hidden || isDark()) {
+    if (state.quietMode || document.hidden || isDark() || window.__bottleOpen) {
       cur.fill(0); prev.fill(0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       running = false;
@@ -2824,6 +2824,84 @@ function setupLanding() {
    Order matters: prefs before controls, loop last.
    ============================================ */
 
+/* ============================================
+   BOTTLE MODE (opt-in easter egg)
+   The bottle button (nav icon; "Bottle mode" in the phone menu) loads
+   css/bottle.css and js/bottle.js the first time it's pressed, so the
+   homepage never pays for them. If they haven't arrived within 5
+   seconds, the visitor simply stays on the regular site and is told
+   so. The regular homepage is always the default.
+   ============================================ */
+
+function setupBottleMode() {
+  const triggers = [...document.querySelectorAll('[data-action="bottle-mode"]')];
+  if (!triggers.length) return;
+
+  const LOAD_LIMIT = 5000;
+  let loading = null;
+
+  const loadFile = (tag, url) => new Promise((resolve, reject) => {
+    const node = document.createElement(tag);
+    if (tag === 'link') { node.rel = 'stylesheet'; node.href = url; }
+    else { node.src = url; node.async = true; }
+    node.onload = resolve;
+    node.onerror = () => { node.remove(); reject(new Error(`Couldn't load ${url}`)); };
+    document.head.appendChild(node);
+  });
+
+  const load = () => {
+    loading ??= Promise.all([loadFile('link', 'css/bottle.css'), loadFile('script', 'js/bottle.js')])
+      .catch(err => { loading = null; throw err; });
+    return loading;
+  };
+
+  // iOS only lets a page use the motion sensors after asking, and only
+  // from a tap, so ask now, while the bottle loads.
+  const askForMotion = () => {
+    const DM = window.DeviceMotionEvent;
+    if (!DM || typeof DM.requestPermission !== 'function') return;
+    if (window.matchMedia('(pointer: fine)').matches || window.__bottleMotion) return;
+    window.__bottleMotion = DM.requestPermission().catch(() => 'denied');
+  };
+
+  triggers.forEach(btn => {
+    btn.addEventListener('click', () => {
+      askForMotion();
+      btn.setAttribute('aria-busy', 'true');
+      btn.classList.add('is-loading');
+      const tooSlow = new Promise((_, reject) => setTimeout(() => reject(new Error('slow')), LOAD_LIMIT));
+      Promise.race([load(), tooSlow])
+        .then(() => {
+          // A button in the closed phone menu can't take focus back, so
+          // focus returns to the menu button instead.
+          const inMenu = btn.closest('.nav-links');
+          window.BottleMode.open(btn, inMenu ? dom.navToggle : btn);
+        })
+        .catch(() => showSiteToast('The bottle is taking a while to load, so here\'s the regular site. Try again in a moment.'))
+        .finally(() => {
+          btn.removeAttribute('aria-busy');
+          btn.classList.remove('is-loading');
+        });
+    });
+  });
+}
+
+// A short, polite message at the bottom of the screen
+function showSiteToast(text) {
+  let toast = document.getElementById('site-toast');
+  if (!toast) {
+    toast = document.createElement('p');
+    toast.id = 'site-toast';
+    toast.className = 'site-toast';
+    toast.setAttribute('role', 'status');
+    document.body.appendChild(toast);
+  }
+  toast.textContent = text;
+  toast.classList.add('is-visible');
+  clearTimeout(showSiteToast.timer);
+  showSiteToast.timer = setTimeout(() => toast.classList.remove('is-visible'), 6000);
+}
+
 function init() {
   // Apply saved user preferences before anything renders
   loadPreferences();
@@ -2858,6 +2936,7 @@ function init() {
   setupLiquidMetal();
   setupPressSplash();
   setupSplashField();
+  setupBottleMode();
   updateQuietIcon();
 
   // Start the single animation loop (it sleeps whenever nothing moves)
