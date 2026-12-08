@@ -286,7 +286,43 @@
 
     <div class="projects-grid" id="projects-grid" data-reveal-stagger>
 
-          <!-- 1. OpenMined CMU Capstone -->
+          <!-- 1. Mandos, Health Frontier NYC Hackathon (images/story/mandos/hero-*.jpg: waiting on Uma's screens) -->
+          <a href="work/mandos/" class="project-card tilt-card" data-tilt-max="6" data-project="mandos" data-story>
+            <div class="project-thumb">
+              <img
+                src="images/story/mandos/hero-800.jpg"
+                srcset="images/story/mandos/hero-800.jpg 800w, images/story/mandos/hero-1600.jpg 1600w"
+                sizes="(min-width: 769px) 560px, 100vw"
+                alt="Mandos app screens: Today, Patterns and the doctor's brief"
+                loading="lazy"
+                decoding="async"
+                width="1600"
+                height="900"
+              >
+            </div>
+            <div class="project-body">
+              <h3>A personal model that learns one person's normal</h3>
+              <p class="card-subtitle">Mandos · Health Frontier NYC Hackathon</p>
+              <!-- Takes turns with the project's other highlights (setupImpactRotation) -->
+              <div class="card-impact" data-rotate>
+                <i class="fas fa-chart-line" aria-hidden="true"></i>
+                <ul class="card-impact-lines" role="list">
+                  <li class="is-active">Four pivots narrowed it to one job: get the right evidence to a doctor sooner</li>
+                  <li>Built end to end by directing AI tools: research, model, app, voice and deployment</li>
+                  <li>Tested on real NHS home data, 47 people and 2,018 days, and reported honestly</li>
+                </ul>
+              </div>
+              <div class="project-tags">
+                <span class="tag">Healthcare UX</span>
+                <span class="tag">Product Strategy</span>
+                <span class="tag">Research</span>
+                <span class="tag">AI-Assisted Build</span>
+                <span class="tag">Hackathon</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 2. OpenMined CMU Capstone -->
           <a href="work/kindred/" class="project-card tilt-card" data-tilt-max="6" data-project="kindred" data-story>
             <div class="project-thumb">
               <img
@@ -322,7 +358,7 @@
             </div>
           </a>
 
-          <!-- 2. UPMC Magee Hospital Care2Care -->
+          <!-- 3. UPMC Magee Hospital Care2Care -->
           <a href="work/care2care/" class="project-card tilt-card" data-tilt-max="6" data-project="care2care" data-story>
             <div class="project-thumb">
               <img
@@ -361,7 +397,7 @@
             </div>
           </a>
 
-          <!-- 3. MeditationWise -->
+          <!-- 4. MeditationWise -->
           <a href="work/meditationwise/" class="project-card tilt-card" data-tilt-max="6" data-project="meditationwise" data-story>
             <div class="project-thumb">
               <img
@@ -398,40 +434,6 @@
             </div>
           </a>
 
-          <!-- 4. Northwestern Capstone GlowUp Eye Care -->
-          <a href="work/glowup/" class="project-card tilt-card" data-tilt-max="6" data-project="glowup" data-story>
-            <div class="project-thumb">
-              <img
-                src="images/story/glowup/nwphoto-800.jpg"
-                srcset="images/story/glowup/nwphoto-800.jpg 800w, images/NWphoto.jpg 1024w"
-                sizes="(min-width: 769px) 560px, 100vw"
-                alt="GlowUp Eye Care VR project"
-                loading="lazy"
-                decoding="async"
-                width="1024"
-                height="1024"
-              >
-            </div>
-            <div class="project-body">
-              <h3>How might we make eye-therapy exercises work for children?</h3>
-              <p class="card-subtitle">GlowUp Eye Care · Northwestern</p>
-              <!-- Takes turns with the project's other highlights (setupImpactRotation) -->
-              <div class="card-impact" data-rotate>
-                <i class="fas fa-chart-line" aria-hidden="true"></i>
-                <ul class="card-impact-lines" role="list">
-                  <li class="is-active">6+ ophthalmologist interviews found adherence, not awareness, was the problem</li>
-                  <li>Designed an XR exercise proposal built around child attention spans</li>
-                </ul>
-              </div>
-              <div class="project-tags">
-                <span class="tag">XR Design</span>
-                <span class="tag">Healthcare</span>
-                <span class="tag">Children's UX</span>
-                <span class="tag">Research</span>
-                <span class="tag">Speculative Design</span>
-              </div>
-            </div>
-          </a>
 
     </div>
 
@@ -442,9 +444,30 @@
           <button type="button" class="filter-chip" data-type="all" aria-pressed="true">All</button>
           <button type="button" class="filter-chip" data-type="physical" aria-pressed="false">Physical product</button>
           <button type="button" class="filter-chip" data-type="web" aria-pressed="false">Website</button>
+          <button type="button" class="filter-chip" data-type="xr" aria-pressed="false">XR concept</button>
         </div>
       </div>
       <ul class="more-list" role="list" aria-labelledby="more-projects-title">
+        <li data-type="xr">
+          <a href="work/glowup/" class="project-row" data-project="glowup" data-story>
+            <span class="project-thumb">
+              <img
+                src="images/story/glowup/nwphoto-800.jpg"
+                alt="GlowUp Eye Care VR project"
+                loading="lazy"
+                decoding="async"
+                width="800"
+                height="800"
+              >
+            </span>
+            <span class="project-row-text">
+              <span class="project-row-name">GlowUp Eye Care</span>
+              <span class="project-row-line">6+ ophthalmologist interviews found adherence, not awareness, was the problem</span>
+            </span>
+            <span class="project-row-type">XR concept</span>
+            <i class="fas fa-arrow-right project-row-arrow" aria-hidden="true"></i>
+          </a>
+        </li>
         <li data-type="physical">
           <a href="work/electric-scooters/" class="project-row" data-project="electric-scooters" data-story>
             <span class="project-thumb">
