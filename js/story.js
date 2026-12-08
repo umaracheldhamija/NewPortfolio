@@ -69,6 +69,8 @@
   }
 
   const pad = (n) => String(n).padStart(2, '0');
+  // 2018 reads as a year; 2,018 reads as a count.
+  const fmtNum = (v, dec = 0) => Number(v).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
 
   // What a chapter or round taught us: 'text', or { label, text } to
   // call it a Finding or Impact instead of an Insight.
@@ -205,7 +207,7 @@
           <div class="st-card-body">
             <h1 class="st-title">${esc(m.title)}</h1>
             <p class="st-subtitle">${esc(m.subtitle)}</p>
-            <ul class="st-tags" role="list">${tags}</ul>
+            <ul class="st-tags" role="list">${tags}</ul>${m.cta ? `<p class="st-cta"><a class="btn btn-primary" href="${esc(m.cta.href)}" target="_blank" rel="noopener noreferrer"><span>${esc(m.cta.label)}</span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="st-sr"> (opens in a new tab)</span></a></p>` : ''}
             ${c.summary ? summaryHTML(c, skip) : skip}
           </div>
         </div>
@@ -344,6 +346,9 @@
       case 'reframe': return reframeHTML(v);
       case 'bridge': return bridgeHTML(v);
       case 'prototypes': return prototypesHTML(v);
+      case 'step-cards': return stepCardsHTML(v);
+      case 'flow': return flowHTML(v);
+      case 'results': return resultsHTML(v);
       default:
         console.warn(`[story] unknown visual type "${v.type}" in chapter "${ch.id}"`);
         return '';
@@ -462,6 +467,82 @@
       </div>`;
   }
 
+  /* --- Step cards: numbered cards in a row, joined by arrows. Each
+     card can list short fields (Who it was for, What it did, ...).
+     The last card is the one the story landed on. --- */
+  function stepCardsHTML(v) {
+    const n = v.items.length;
+    const cards = v.items.map((it, i) => {
+      const fields = (it.fields || []).map((f) => `<div><dt>${esc(f.label)}</dt><dd>${linkify(f.text, v.links)}</dd></div>`).join('');
+      return `
+        <li class="st-stepcard${i === n - 1 && v.highlightLast !== false ? ' is-final' : ''}" style="--k:${i}">
+          ${v.numbered === false ? '' : `<p class="st-stepcard-num"><span class="st-sr">${esc(v.kicker || 'Step')} </span>${pad(i + 1)}</p>`}
+          <h4 class="st-stepcard-title">${esc(it.title)}</h4>
+          ${it.text ? `<p class="st-stepcard-text">${linkify(it.text, v.links)}</p>` : ''}
+          ${fields ? `<dl class="st-stepcard-fields">${fields}</dl>` : ''}
+        </li>`;
+    }).join('');
+    return `<ol class="st-stepcards${n > 4 ? ' st-stepcards--wrap' : ''}" role="list" style="--n:${n}"${v.label ? ` aria-label="${esc(v.label)}"` : ''}>${cards}</ol>`;
+  }
+
+  /* --- Flow: stages left to right (top to bottom on phones), joined
+     by arrows. A stage holds one node or a stack of them. Optional
+     feeds sit under the last stage and point up into it. --- */
+  function flowHTML(v) {
+    const node = (it) => `
+      <li class="st-flow-node${it.strong ? ' is-strong' : ''}">
+        ${it.icon ? `<i class="fas fa-${esc(it.icon)}" aria-hidden="true"></i>` : ''}
+        <span class="st-flow-title">${esc(it.title)}</span>
+        ${it.text ? `<span class="st-flow-text">${esc(it.text)}</span>` : ''}
+      </li>`;
+    const arrow = '<li class="st-flow-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></li>';
+    const stages = v.stages.map((st, i) => `
+      <li class="st-flow-stage" style="--k:${i}">
+        ${st.label ? `<p class="st-flow-label">${esc(st.label)}</p>` : ''}
+        <ul class="st-flow-nodes" role="list">${st.items.map(node).join('')}</ul>
+      </li>`).join(arrow);
+    const feeds = v.feeds?.length ? `
+      <div class="st-flow-feeds">
+        <p class="st-flow-label">${esc(v.feedsLabel || 'Also feeding in')}</p>
+        <ul class="st-flow-nodes st-flow-nodes--row" role="list">${v.feeds.map(node).join('')}</ul>
+      </div>` : '';
+    return `
+      <figure class="st-flow${v.feeds?.length ? ' has-feeds' : ''}" style="--n:${v.stages.length}">
+        <ol class="st-flow-stages" role="list"${v.label ? ` aria-label="${esc(v.label)}"` : ''}>${stages}</ol>
+        ${feeds}
+        ${v.caption ? `<figcaption>${linkify(v.caption, v.links)}</figcaption>` : ''}
+      </figure>`;
+  }
+
+  /* --- Results: a card with a status tag, an optional two-bar
+     comparison (direct labels, no legend) and a table. --- */
+  function resultsHTML(v) {
+    // max: the bar scale (100 for percentages), so small gaps aren't exaggerated.
+    const max = v.max || Math.max(...(v.bars || []).map((b) => b.value), 1);
+    const bars = v.bars?.length ? `
+      <div class="st-results-bars">
+        ${v.barsTitle ? `<p class="st-results-bars-title">${esc(v.barsTitle)}</p>` : ''}
+        <ul role="list">${v.bars.map((b, i) => `
+          <li class="st-results-bar${b.strong ? ' is-strong' : ''}" style="--v:${(b.value / max).toFixed(3)};--k:${i}">
+            <span class="st-results-bar-label">${esc(b.label)}</span>
+            <span class="st-results-bar-track" aria-hidden="true"><span class="st-results-bar-fill"></span></span>
+            <span class="st-results-bar-value">${esc(b.display || `${b.value}${b.suffix || ''}`)}</span>
+          </li>`).join('')}</ul>
+      </div>` : '';
+    const head = (v.columns || []).map((c) => `<th scope="col">${esc(c)}</th>`).join('');
+    const rows = (v.rows || []).map((r) => `<tr><th scope="row">${linkify(r[0], v.links)}</th>${r.slice(1).map((c) => `<td>${linkify(c, v.links)}</td>`).join('')}</tr>`).join('');
+    return `
+      <figure class="st-results">
+        ${v.tag || v.title ? `<div class="st-results-head">
+          ${v.tag ? `<p class="st-results-tag"><i class="fas fa-circle-dot" aria-hidden="true"></i>${esc(v.tag)}</p>` : ''}
+          ${v.title ? `<p class="st-results-title">${esc(v.title)}</p>` : ''}
+        </div>` : ''}
+        ${bars}
+        ${rows ? `<div class="st-results-table-wrap"><table class="st-results-table">${v.tableCaption ? `<caption class="st-sr">${esc(v.tableCaption)}</caption>` : ''}<thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>` : ''}
+        ${v.caption ? `<figcaption>${linkify(v.caption, v.links)}</figcaption>` : ''}
+      </figure>`;
+  }
+
   /* --- Small looping illustrations of eye exercises (SVG animation,
      paused with reduced motion; see wire()) --- */
   function motionHTML(m) {
@@ -576,11 +657,11 @@
   /* --- Closing: metrics, reflection, next story --- */
   function metricsList(items, cls = '') {
     return `<ul class="st-metrics ${cls}" role="list">${items.map((m) => {
-      const final = `${m.prefix || ''}${m.value}${m.suffix || ''}`;
       const dec = String(m.value).includes('.') ? String(m.value).split('.')[1].length : 0;
+      const final = `${m.prefix || ''}${fmtNum(m.value, dec)}${m.suffix || ''}`;
       return `
         <li class="st-metric">
-          <p class="st-metric-value">${m.prefix ? `<span aria-hidden="true">${esc(m.prefix)}</span>` : ''}<span class="st-count" data-value="${m.value}" data-dec="${dec}" aria-hidden="true">${esc(m.value)}</span><span aria-hidden="true">${esc(m.suffix || '')}</span><span class="st-sr">${esc(final)}</span></p>
+          <p class="st-metric-value">${m.prefix ? `<span aria-hidden="true">${esc(m.prefix)}</span>` : ''}<span class="st-count" data-value="${m.value}" data-dec="${dec}" aria-hidden="true">${esc(fmtNum(m.value, dec))}</span><span aria-hidden="true">${esc(m.suffix || '')}</span><span class="st-sr">${esc(final)}</span></p>
           <p class="st-metric-label">${esc(m.label)}</p>
           ${m.detail ? `<p class="st-metric-detail">${esc(m.detail)}</p>` : ''}
         </li>`;
@@ -1175,10 +1256,10 @@
       const step = (t) => {
         const k = clamp((t - t0) / dur, 0, 1);
         const eased = 1 - Math.pow(1 - k, 3);
-        el.textContent = (to * eased).toFixed(dec);
+        el.textContent = fmtNum(to * eased, dec);
         if (k < 1) requestAnimationFrame(step);
       };
-      el.textContent = (0).toFixed(dec);
+      el.textContent = fmtNum(0, dec);
       requestAnimationFrame(step);
     }
 
