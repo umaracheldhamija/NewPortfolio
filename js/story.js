@@ -218,7 +218,7 @@
   function summaryHTML(c, skip = '') {
     const s = c.summary;
     if (!s) return '';
-    const points = (s.points || []).map((p) => `<div><dt>${esc(p.label)}</dt><dd>${linkify(p.text)}</dd></div>`).join('');
+    const points = (s.points || []).map((p) => `<div><dt>${esc(p.label)}</dt><dd>${linkify(p.text, s.links)}</dd></div>`).join('');
     // summary.metrics can list more numbers than the closing section shows.
     const items = s.metrics || (s.showMetrics && c.metrics ? c.metrics.items : null);
     const metrics = items ? metricsList(items, 'st-metrics--compact') : '';

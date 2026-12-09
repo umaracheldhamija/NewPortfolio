@@ -19,10 +19,10 @@
     slug: 'mandos',
     homeCard: 'mandos',
     title: 'Mandos',
-    subtitle: 'A model that learns his normal, so the family notices before the crisis.',
-    tags: ['Health Frontier NYC Hackathon', 'December 2026', 'Team of 4', 'Role: Product designer and strategist'],
+    subtitle: "A model that learns the baseline of someone at risk of Alzheimer's, so the family notices before the crisis.",
+    tags: ['Health Frontier NYC Hackathon', 'December 2026', 'Team of 4', 'Role: Design Technologist'],
     hero: { placeholder: 'IMAGE: hero, Today, Patterns and Brief screens side by side (mandos-today.png, mandos-patterns.png, mandos-brief.png)', width: 1600, height: 900 },
-    cta: { label: 'Try the live demo', href: 'https://caregiver-copilot-kappa.vercel.app/?demo' },
+    cta: { label: 'Try the live demo', href: 'https://caregiver-copilot-kappa.vercel.app/?reset' },
     skipTo: { label: 'Skip to the product', chapter: 'product' },
   },
 
@@ -30,11 +30,12 @@
     lead: "A hackathon project for families facing early-onset Alzheimer's. A personal model learns how one person usually sleeps, moves and rests, flags when that starts to drift, and gives the whole family and the doctor the same picture.",
     points: [
       { label: 'Event', text: 'Health Frontier NYC Hackathon, December 4 to 5, 2026 (Team 23)' },
-      { label: 'Role', text: 'Product designer and strategist. Led research, strategy, design and the full build.' },
-      { label: 'Team', text: 'Nikolas Falco (research), Elaine Ho (product manager), Fahad Kiani (strategist) [PLACEHOLDER: Uma to confirm Fahad’s role]' },
-      { label: 'Built with', text: 'Claude Code, Claude, Figma, Next.js, TypeScript, Modal, ElevenLabs API, Vercel, GitHub' },
+      { label: 'Role', text: 'Design Technologist. Led research, strategy, design and the full build.' },
+      { label: 'Team', text: 'Nikolas Falco (research), Elaine Ho (product manager), Fahad Kiani (strategist)' },
+      { label: 'Built with', text: 'Claude, Claude Code, Figma, Next.js, TypeScript, Modal, ElevenLabs, Vercel, GitHub' },
       { label: 'Status', text: 'Working demo; the model is a work in progress.' },
     ],
+    links: { 'Health Frontier NYC Hackathon': 'https://www.linkedin.com/posts/healthcareaiguy_900-applicants-100-builders-36-hours-activity-7535898630973603841-Z3SG' },
     showMetrics: true,
   },
 
@@ -94,56 +95,57 @@
         items: [
           { title: 'Signals', text: 'Sleep, night-time wandering, activity and missed medicines are already captured by consumer devices many families own. Nobody reads them together.' },
           { title: 'Data', text: 'TIHM, an open dataset from an NHS trust in the UK, shows this kind of monitoring works at research scale. It covers 56 people living with dementia over 2,803 days, with door and motion sensors, sleep mats and vitals, plus alerts verified by clinicians. It set the shape of our model’s inputs. Larger cohorts such as NACC and ADNI need an application, which ruled them out for a weekend.' },
-          { title: 'Care', text: 'Most people with dementia live with at least one other condition, and medicines from different doctors can interact in ways that look like memory decline. The product’s clinician brief was designed around that.' },
+          { title: 'Care', text: 'Nearly 13 million unpaid family members and friends cared for someone with dementia in the US last year, giving more than 19 billion hours of care. Most people with dementia live with at least one other condition, and medicines from different doctors can interact in ways that look like memory decline. The product’s clinician brief was designed around that.' },
         ],
         links: {
           'TIHM': 'https://doi.org/10.1038/s41597-023-02519-y',
+          'Nearly 13 million unpaid family members and friends': 'https://www.alz.org/news/2026/facts-figures-report-brain-health',
           'Most people with dementia live with at least one other condition': 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12063063/',
         },
       },
     },
 
     {
-      id: 'pivots',
-      nav: 'Four pivots',
-      heading: 'Four pivots in 72 hours.',
+      id: 'gaps',
+      nav: 'Breaking down the need',
+      heading: 'Breaking down the need, in two days.',
       layout: 'wide',
       body: [
-        'The most useful thing I did was change my mind, on purpose, four times. Each pivot narrowed who the product was for and what it was allowed to claim.',
+        'Before designing anything, I broke the space down: who carries the work, what each kind of tool covers, and where it falls short. Each angle narrowed who the product was for and what it was allowed to claim, and the gaps showed where Mandos fits.',
       ],
       visual: {
         type: 'step-cards',
-        kicker: 'Pivot',
-        label: 'Four pivots, from a voice diary to the fastest path to a doctor’s evaluation',
+        kicker: 'Angle',
+        label: 'Four angles on the need, ending at where Mandos fits: the fastest path to a doctor’s evaluation',
         items: [
           {
             title: 'A caregiver’s voice diary',
             fields: [
-              { label: 'For', text: 'Caregivers of people with Parkinson’s' },
-              { label: 'What it did', text: 'Voice notes became tagged timeline entries and a one-page summary for the neurologist.' },
-              { label: 'Why it changed', text: 'Useful, but it depended on a tired caregiver remembering to log.' },
+              { label: 'Who it serves', text: 'The caregiver' },
+              { label: 'What it covers', text: 'Voice notes become tagged timeline entries and a one-page summary for the neurologist.' },
+              { label: 'The gap', text: 'It depends on a tired caregiver remembering to log.' },
             ],
           },
           {
-            title: 'Alzheimer’s, then the patient',
+            title: 'The patient on their own',
             fields: [
-              { label: 'For', text: 'The patient, using the phone alone' },
-              { label: 'What it did', text: 'We moved to Alzheimer’s and briefly designed for the patient.' },
-              { label: 'Why it changed', text: 'Early-stage patients can do that, but the worry and the work sit with the family.' },
+              { label: 'Who it serves', text: 'The patient, using the phone alone' },
+              { label: 'What it covers', text: 'Early-stage patients can manage this themselves.' },
+              { label: 'The gap', text: 'The worry and the work sit with the family.' },
             ],
           },
           {
-            title: 'A care-circle platform',
+            title: 'Every signal, for the whole care circle',
             fields: [
-              { label: 'For', text: 'The whole care circle' },
-              { label: 'What it did', text: 'Every signal: health records, wearables, home sensors and the whole care circle.' },
-              { label: 'Why it changed', text: 'It was powerful, but it read like a dashboard with no single job.' },
+              { label: 'Who it serves', text: 'The whole care circle' },
+              { label: 'What it covers', text: 'Health records, wearables, home sensors and everyone involved in care.' },
+              { label: 'The gap', text: 'Powerful, but it reads like a dashboard with no single job.' },
             ],
           },
           {
-            title: 'The fastest path to a doctor’s evaluation',
+            title: 'Where Mandos fits: the fastest path to a doctor’s evaluation',
             fields: [
-              { label: 'For', text: 'Early-onset and pre-diagnosis. Robert is 58 and consents for himself.' },
+              { label: 'Who it serves', text: 'Early-onset and pre-diagnosis. Robert is 58 and consents for himself.' },
               { label: 'What it does', text: 'One job: get the right evidence to a doctor sooner.' },
               { label: 'What it never does', text: 'Diagnose.' },
             ],
@@ -262,7 +264,7 @@
       heading: 'I built it end to end by directing AI tools.',
       layout: 'wide',
       body: [
-        'I’m a product designer, and I built Mandos end to end by directing AI tools: research, model, app, voice and deployment, in about 24 hours of hackathon time.',
+        'I’m a product designer, and I built Mandos end to end by directing AI tools: research, model, app, voice and deployment, over the two days of the hackathon.',
       ],
       visual: [
         {
@@ -283,12 +285,11 @@
           tableCaption: 'Tools and what each one did',
           columns: ['Tool', 'What it did'],
           rows: [
-            ['Claude', 'My working partner across the project: research, finding and checking the dataset, strategy through four pivots, pitch copy, and checking every source.'],
-            ['Claude Code', 'Wrote and changed the app’s code on my laptop from plain-language direction, one step at a time, with me testing each step.'],
+            ['Claude and Claude Code', 'My working partners across the project: research, finding and checking the dataset, strategy, pitch copy and checking every source. Claude Code wrote and changed the app’s code from plain-language direction, one step at a time, with me testing each step.'],
             ['Figma', 'Visual design and the design system: colours, type and screens.'],
             ['Next.js + TypeScript', 'The app itself, a phone-first web app.'],
             ['Modal', 'Runs the personal-baseline model as a Python job in the cloud.'],
-            ['ElevenLabs API', 'Speech to text for voice notes and Robert’s check-ins, called from a server route so the key stays private.'],
+            ['ElevenLabs', 'Speech to text for voice notes and Robert’s check-ins, called from a server route so the key stays private.'],
             ['Vercel', 'Hosting and automatic deploys from GitHub.'],
             ['GitHub', 'Version control (private repo).'],
             ['Python (pandas, scikit-learn)', 'The real-data test on TIHM.'],
@@ -296,7 +297,7 @@
           links: {
             'Claude Code': 'https://claude.com/claude-code',
             'Modal': 'https://modal.com',
-            'ElevenLabs API': 'https://elevenlabs.io',
+            'ElevenLabs': 'https://elevenlabs.io',
             'Vercel': 'https://vercel.com',
           },
         },
@@ -360,7 +361,7 @@
   metrics: {
     heading: 'By the numbers',
     items: [
-      { value: 4, label: 'pivots', detail: 'each one narrowed who it was for' },
+      { value: 2, label: 'days, from brief to working demo' },
       { value: 7, label: 'daily signals in his normal' },
       { value: 47, label: 'real people in the model test', detail: 'TIHM, NHS at-home data' },
       { value: 2018, label: 'real days tested', detail: 'still at chance: work in progress' },
@@ -371,7 +372,7 @@
     heading: 'Reflection',
     lines: [
       '[PLACEHOLDER: DRAFT, Uma to review before publishing]',
-      'Change the user, not just the screens. We pivoted four times in 72 hours, and each pivot changed who the product was for before it changed what it looked like. The version that worked had the narrowest job: get the right evidence to a doctor sooner. Saying no to diagnosing made every later decision easier.',
+      'Break the need down before designing. In two days we mapped who carries the work and where each kind of tool falls short, and that changed who the product was for before it changed what it looked like. The version that worked had the narrowest job: get the right evidence to a doctor sooner. Saying no to diagnosing made every later decision easier.',
       'Design for autonomy that might change. Robert can still decide for himself, so consent had to be his, not his family’s. Designing for someone who has full control today, and may have less of it later, made trust the core feature rather than a settings page.',
       'A designer can ship the whole thing. I directed AI tools through research, the model, the app, voice and deployment. The AI wrote most of the code. My job was the judgment: what to build, what to cut, and what we were allowed to claim.',
       'A negative result is still a result. When I tested the model on real NHS home data, it didn’t predict anything yet. That was hard to see, but it sharpened the product. Sensors alone aren’t enough, and the human signals Mandos collects, Robert’s check-ins and his family’s notes, are the part worth building next.',
@@ -380,13 +381,15 @@
 
   further: {
     heading: 'Credits and sources',
-    intro: 'Team 23: Uma (product design and strategy, led the build), Nikolas Falco (research), Elaine Ho (product manager), Fahad Kiani (strategist) [PLACEHOLDER: Uma to confirm Fahad’s role].',
+    intro: 'Team 23: Uma (design technologist, led the build), Nikolas Falco (research), Elaine Ho (product manager), Fahad Kiani (strategist).',
     items: [
+      { title: 'Health Frontier NYC Hackathon', meta: 'The event, December 4 to 5, 2026 · LinkedIn', href: 'https://www.linkedin.com/posts/healthcareaiguy_900-applicants-100-builders-36-hours-activity-7535898630973603841-Z3SG' },
       { title: 'Blood Biomarkers to Detect Alzheimer Disease in Primary and Secondary Care', meta: 'Palmqvist S. et al. · JAMA, 2024', href: 'https://jamanetwork.com/journals/jama/article-abstract/2821669' },
       { title: 'TIHM: An open dataset for remote healthcare monitoring in dementia', meta: 'Palermo F. et al. · Scientific Data, 2023', href: 'https://doi.org/10.1038/s41597-023-02519-y' },
       { title: 'TIHM dataset', meta: 'Surrey and Borders Partnership NHS Foundation Trust · CC BY 4.0 · Zenodo', href: 'https://zenodo.org/records/7622128' },
+      { title: '2026 Alzheimer’s Disease Facts and Figures', meta: 'Alzheimer’s Association, 2026 · caregiver numbers', href: 'https://www.alz.org/news/2026/facts-figures-report-brain-health' },
       { title: 'Bridging the Gaps in Dementia Care: A Call for Integrated Comorbidity Management', meta: 'Canete J. · Health Science Reports, 2025 (cites Zhang et al. for the 87% comorbidity figure)', href: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12063063/' },
-      { title: 'Try the Mandos demo from a fresh start, with onboarding', meta: 'Live demo', href: 'https://caregiver-copilot-kappa.vercel.app/?reset' },
+      { title: 'Skip onboarding: open the demo at the drift alert', meta: 'Live demo', href: 'https://caregiver-copilot-kappa.vercel.app/?demo' },
     ],
   },
 
