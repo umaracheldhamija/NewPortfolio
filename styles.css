@@ -274,6 +274,9 @@
   --kathak-kala-kendra:         #E8381F;  /* vermilion */
   --kathak-kala-kendra-strong:  #AC1400;
   --kathak-kala-kendra-deep:    #800E00;
+  --mandos:                     #E2583A;  /* coral, from the Mandos app */
+  --mandos-strong:              #9E361C;
+  --mandos-deep:                #742614;
 
   /* --- Fixed across both themes --- */
   --white:          #FFFFFF;  /* logo plates */
@@ -391,6 +394,9 @@ body[data-project] {
   --kathak-kala-kendra:         #FF563F;
   --kathak-kala-kendra-strong:  #FF8676;
   --kathak-kala-kendra-deep:    #FFAEA3;
+  --mandos:                     #F07052;
+  --mandos-strong:              #FF8A6B;
+  --mandos-deep:                #FFB4A0;
 
   /* Glass */
   --glass-bg:       color-mix(in srgb, var(--surface) 62%, transparent);
@@ -498,6 +504,7 @@ body[data-project="meditationwise"]     { --accent: var(--meditationwise);     -
 body[data-project="glowup"]             { --accent: var(--glowup);             --accent-strong: var(--glowup-strong);             --accent-deep: var(--glowup-deep); }
 body[data-project="electric-scooters"]  { --accent: var(--electric-scooters);  --accent-strong: var(--electric-scooters-strong);  --accent-deep: var(--electric-scooters-deep); }
 body[data-project="kathak-kala-kendra"] { --accent: var(--kathak-kala-kendra); --accent-strong: var(--kathak-kala-kendra-strong); --accent-deep: var(--kathak-kala-kendra-deep); }
+body[data-project="mandos"]             { --accent: var(--mandos);             --accent-strong: var(--mandos-strong);             --accent-deep: var(--mandos-deep); }
 
 [data-project="kindred"]            { --project-accent: var(--kindred); }
 [data-project="care2care"]          { --project-accent: var(--care2care); }
@@ -505,6 +512,7 @@ body[data-project="kathak-kala-kendra"] { --accent: var(--kathak-kala-kendra); -
 [data-project="glowup"]             { --project-accent: var(--glowup); }
 [data-project="electric-scooters"]  { --project-accent: var(--electric-scooters); }
 [data-project="kathak-kala-kendra"] { --project-accent: var(--kathak-kala-kendra); }
+[data-project="mandos"]             { --project-accent: var(--mandos); }
 
 /* Large text accessibility mode — scales all type, not just body */
 body.large-text {

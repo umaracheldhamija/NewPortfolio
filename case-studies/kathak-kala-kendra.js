@@ -246,12 +246,12 @@
   },
 
   next: {
-    name: 'Kindred',
-    homeCard: 'kindred',
-    href: '/work/kindred/',
+    name: 'Mandos',
+    homeCard: 'mandos',
+    href: '/work/mandos/',
     story: true,
-    title: 'Securely training AI on private data',
-    subtitle: 'OpenMined · CMU Capstone',
-    image: { src: 'images/story/kindred/om-logo-800.jpg', alt: 'OpenMined logo and name' },
+    title: "A personal model that learns one person's normal",
+    subtitle: 'Mandos · Health Frontier NYC Hackathon',
+    image: { src: 'images/story/mandos/hero-800.jpg', alt: "Mandos app screens: Today, Patterns and the doctor's brief" },
   },
 };

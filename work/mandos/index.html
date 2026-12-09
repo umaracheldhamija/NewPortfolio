@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Mandos: a hackathon project for families facing early-onset Alzheimer's. Research, a breakdown of the need, a personal-baseline model tested honestly on real NHS data, and a working app built by directing AI tools. A case study by Uma Dhamija.">
+  <meta name="theme-color" content="#F5F4F0">
+  <title>Mandos · Uma Dhamija</title>
+  <!-- share:start (link previews; written by scripts/prerender.mjs, edit it there) -->
+  <link rel="canonical" href="https://www.umadhamija.com/work/mandos">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Uma Dhamija">
+  <meta property="og:title" content="Mandos · Uma Dhamija">
+  <meta property="og:description" content="Mandos: a hackathon project for families facing early-onset Alzheimer's. Research, a breakdown of the need, a personal-baseline model tested honestly on real NHS data, and a working app built by directing AI tools. A case study by Uma Dhamija.">
+  <meta property="og:url" content="https://www.umadhamija.com/work/mandos">
+  <meta name="twitter:card" content="summary">
+  <!-- share:end -->
+
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/css/story.css">
+  <!-- Fonts and icons are served from this site (fonts/fonts.css, css/icons.css) -->
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/css/icons.css">
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+
+  <!-- Safety net for the card morph: if a browser shows the page before
+       the story has been built (no support for blocking="render"),
+       skip the morph and fade in instead of animating into nothing. -->
+  <script>
+    addEventListener('pagereveal', function (e) {
+      if (e.viewTransition && !document.querySelector('.st-card')) {
+        e.viewTransition.skipTransition();
+        document.documentElement.classList.add('st-fade-in');
+      }
+    });
+  </script>
+  <!-- This case study's content, then the story engine that builds the
+       page from it. blocking="render" holds the first frame until the
+       story exists, so the homepage card can morph into it. -->
+  <script defer blocking="render" src="/case-studies/mandos.js"></script>
+  <script defer blocking="render" src="/js/story.js"></script>
+</head>
+
+<body data-project="mandos">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+
+  <!-- Project name and logo, fixed bottom left while reading (desktop) -->
+  <div class="project-badge" aria-hidden="true">
+    <span class="project-badge-name">Health Frontier NYC &middot; Mandos</span>
+  </div>
+
+  <div class="bg-layer" aria-hidden="true">
+    <div class="storm-base"></div>
+    <div class="storm-reveal" id="storm-reveal"></div>
+    <div class="aurora-layer"></div>
+  </div>
+
+
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="nav-container">
+      <a href="/#hero" class="nav-logo">Uma Dhamija</a>
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-controls="nav-links"
+        aria-expanded="false"
+        aria-label="Open navigation menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="/#hero">Home</a></li>
+        <li><a href="/#work" aria-current="true">Work</a></li>
+        <li><a href="/#explorations">Explorations</a></li>
+        <li><a href="/#contact">Contact</a></li>
+        <li><button type="button" class="nav-resume-btn" data-action="view-resume">Resume</button></li>
+      </ul>
+      <!-- Theme, motion and text size (setupAccessibilityControls in script.js) -->
+      <div class="accessibility-controls" role="group" aria-label="Display settings">
+        <button class="control-btn" id="theme-toggle" aria-label="Switch to dark mode">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+          <span class="control-label">Dark</span>
+        </button>
+        <button class="control-btn" id="quiet-toggle" aria-label="Pause animations">
+          <i class="fas fa-pause" aria-hidden="true"></i>
+          <span class="control-label">Motion</span>
+        </button>
+        <button class="control-btn" id="text-size-toggle" aria-label="Increase text size">
+          <i class="fas fa-text-height" aria-hidden="true"></i>
+          <span class="control-label">Text size</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- The whole case study is built from case-studies/mandos.js -->
+  <main class="story" id="main-content" data-story="mandos" data-root="/" data-prerendered="1xaez3y"><svg class="st-spine" aria-hidden="true"><g class="st-spine-g"><path class="st-strand" data-strand="l"/><path class="st-strand" data-strand="r"/></g></svg>
+      <header class="st-opening" id="st-top">
+        <div class="st-opening-bar">
+          <a class="st-back" href="/#work" data-st-back><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to work</a>
+          <a class="st-back st-next-top" href="/work/kindred/">Next: Kindred <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="st-card">
+          <div class="st-card-media" style="aspect-ratio:1600 / 900"><div class="st-placeholder" style="aspect-ratio:16 / 9" role="img" aria-label="Image placeholder: hero, Today, Patterns and Brief screens side by side (mandos-today.png, mandos-patterns.png, mandos-brief.png)"><span>IMAGE: hero, Today, Patterns and Brief screens side by side (mandos-today.png, mandos-patterns.png, mandos-brief.png)</span></div></div>
+          <div class="st-card-body">
+            <h1 class="st-title">Mandos</h1>
+            <p class="st-subtitle">A model that learns the baseline of someone at risk of Alzheimer&#39;s, so the family notices before the crisis.</p>
+            <ul class="st-tags" role="list"><li>Health Frontier NYC Hackathon</li><li>December 2026</li><li>Team of 4</li><li>Role: Design Technologist</li></ul><p class="st-cta"><a class="btn btn-primary" href="https://caregiver-copilot-kappa.vercel.app/?reset" target="_blank" rel="noopener noreferrer"><span>Try the live demo</span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="st-sr"> (opens in a new tab)</span></a></p>
+            
+      <div class="st-summary">
+        <p class="st-summary-lead">A hackathon project for families facing early-onset Alzheimer&#39;s. A personal model learns how one person usually sleeps, moves and rests, flags when that starts to drift, and gives the whole family and the doctor the same picture.</p>
+        <button class="st-summary-toggle" type="button" aria-expanded="false" aria-controls="st-summary-more">
+          <span>Read the summary</span><i class="fas fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="st-summary-more" id="st-summary-more" hidden>
+          <dl class="st-summary-points"><div><dt>Event</dt><dd><a href="https://www.linkedin.com/posts/healthcareaiguy_900-applicants-100-builders-36-hours-activity-7535898630973603841-Z3SG" target="_blank" rel="noopener noreferrer">Health Frontier NYC Hackathon<span class="st-sr"> (opens in a new tab)</span></a>, December 4 to 5, 2026 (Team 23)</dd></div><div><dt>Role</dt><dd>Design Technologist. Led research, strategy, design and the full build.</dd></div><div><dt>Team</dt><dd>Nikolas Falco (research), Elaine Ho (product manager), Fahad Kiani (strategist)</dd></div><div><dt>Built with</dt><dd>Claude, Claude Code, Figma, Next.js, TypeScript, Modal, ElevenLabs, Vercel, GitHub</dd></div><div><dt>Status</dt><dd>Working demo; the model is a work in progress.</dd></div></dl>
+          <ul class="st-metrics st-metrics--compact" role="list">
+        <li class="st-metric">
+          <p class="st-metric-value"><span class="st-count" data-value="2" data-dec="0" aria-hidden="true">2</span><span aria-hidden="true"></span><span class="st-sr">2</span></p>
+          <p class="st-metric-label">days, from brief to working demo</p>
+          
+        </li>
+        <li class="st-metric">
+          <p class="st-metric-value"><span class="st-count" data-value="7" data-dec="0" aria-hidden="true">7</span><span aria-hidden="true"></span><span class="st-sr">7</span></p>
+          <p class="st-metric-label">daily signals in his normal</p>
+          
+        </li>
+        <li class="st-metric">
+          <p class="st-metric-value"><span class="st-count" data-value="47" data-dec="0" aria-hidden="true">47</span><span aria-hidden="true"></span><span class="st-sr">47</span></p>
+          <p class="st-metric-label">real people in the model test</p>
+          <p class="st-metric-detail">TIHM, NHS at-home data</p>
+        </li>
+        <li class="st-metric">
+          <p class="st-metric-value"><span class="st-count" data-value="2018" data-dec="0" aria-hidden="true">2,018</span><span aria-hidden="true"></span><span class="st-sr">2,018</span></p>
+          <p class="st-metric-label">real days tested</p>
+          <p class="st-metric-detail">still at chance: work in progress</p>
+        </li></ul>
+          <a class="st-skip" href="#product">Skip to the product<i class="fas fa-arrow-down" aria-hidden="true"></i></a>
+        </div>
+      </div>
+          </div>
+        </div>
+      </header>
+      <section class="st-chapter st-layout-centered" id="name" data-chapter="name" data-stage="" aria-labelledby="name-title" tabindex="-1">
+        <div class="st-chapter-inner">
+      <div class="st-text">
+        <p class="st-eyebrow st-reveal" style="--i:0"><span class="st-num">01</span></p>
+        <h3 class="st-heading st-reveal" id="name-title" style="--i:0">Why Mandos.</h3>
+        <div class="st-body st-reveal" style="--i:1"><p>In Spanish, mando means command or authority, and in everyday use it’s the word for a remote control or a game controller. Mandó means “commanded”. In Tolkien’s The Silmarillion, Mandos is a Quenya name meaning “Castle of Custody”: the halls kept by Námo, the keeper who remembers everything.</p><p>Mandos is about helping a family take back control when memory starts to slip, and keeping a careful record of the person they love. <a href="https://caregiver-copilot-kappa.vercel.app/about" target="_blank" rel="noopener noreferrer">Read it in the app<span class="st-sr"> (opens in a new tab)</span></a>.</p></div>
+        
+        
+      </div></div>
+      </section>
+      <section class="st-chapter st-layout-wide st-visual-only" id="problem" data-chapter="problem" data-stage="" aria-labelledby="problem-title" tabindex="-1">
+        <div class="st-chapter-inner">
+      <div class="st-text">
+        <p class="st-eyebrow st-reveal" style="--i:0"><span class="st-num">02</span></p>
+        <h3 class="st-heading st-reveal" id="problem-title" style="--i:0">The signals are already there. Nobody reads them together.</h3>
+        <div class="st-body st-reveal" style="--i:1"><p>Robert is 58, an accountant, and still working. He’s sleeping worse, napping more, and last month he got lost driving home. He hasn’t been diagnosed with anything, and his first memory evaluation is weeks away.</p><p>The signals are already there, but they’re scattered across a watch, a sleep mat, a door sensor, a patient portal and a family group chat. No single source sees the pattern, and each doctor sees only a slice.</p><p>That gap is costly. In <a href="https://jamanetwork.com/journals/jama/article-abstract/2821669" target="_blank" rel="noopener noreferrer">a 2024 Swedish study<span class="st-sr"> (opens in a new tab)</span></a> of 1,213 patients, primary care doctors without biomarkers identified Alzheimer’s disease pathology correctly 58% of the time, and dementia specialists 71% of the time. A blood test got about 90% right. Better information changes the outcome.</p><p>(Robert and his family are a fictional persona.)</p></div>
+        
+        
+      </div><div class="st-visuals"><div class="st-visual st-visual--results st-reveal" style="--i:2">
+      <figure class="st-results">
+        <div class="st-results-head">
+          
+          <p class="st-results-title">Identified Alzheimer’s disease pathology correctly</p>
+        </div>
+        
+      <div class="st-results-bars">
+        
+        <ul role="list">
+          <li class="st-results-bar" style="--v:0.580;--k:0">
+            <span class="st-results-bar-label">Primary care doctors, without biomarkers</span>
+            <span class="st-results-bar-track" aria-hidden="true"><span class="st-results-bar-fill"></span></span>
+            <span class="st-results-bar-value">58%</span>
+          </li>
+          <li class="st-results-bar" style="--v:0.710;--k:1">
+            <span class="st-results-bar-label">Dementia specialists</span>
+            <span class="st-results-bar-track" aria-hidden="true"><span class="st-results-bar-fill"></span></span>
+            <span class="st-results-bar-value">71%</span>
+          </li>
+          <li class="st-results-bar is-strong" style="--v:0.900;--k:2">
+            <span class="st-results-bar-label">Blood test</span>
+            <span class="st-results-bar-track" aria-hidden="true"><span class="st-results-bar-fill"></span></span>
+            <span class="st-results-bar-value">about 90%</span>
+          </li></ul>
+      </div>
+        
+        <figcaption><a href="https://jamanetwork.com/journals/jama/article-abstract/2821669" target="_blank" rel="noopener noreferrer">Palmqvist et al., JAMA 2024<span class="st-sr"> (opens in a new tab)</span></a>. 1,213 patients in Sweden.</figcaption>
+      </figure></div></div></div>
+      </section>
+      <section class="st-chapter st-layout-wide st-visual-only" id="research" data-chapter="research" data-stage="" aria-labelledby="research-title" tabindex="-1">
+        <div class="st-chapter-inner">
+      <div class="st-text">
+        <p class="st-eyebrow st-reveal" style="--i:0"><span class="st-num">03</span></p>
+        <h3 class="st-heading st-reveal" id="research-title" style="--i:0">Three questions: what changes early, what data exists, who carries the load.</h3>
+        <div class="st-body st-reveal" style="--i:1"><p>I started with three questions: what changes early, does real data exist to build on, and who actually carries the load.</p></div>
+        
+        
+      </div><div class="st-visuals"><div class="st-visual st-visual--step-cards st-reveal" style="--i:2"><ol class="st-stepcards" role="list" style="--n:3" aria-label="Research findings">
+        <li class="st-stepcard" style="--k:0">
+          
+          <h4 class="st-stepcard-title">Signals</h4>
+          <p class="st-stepcard-text">Sleep, night-time wandering, activity and missed medicines are already captured by consumer devices many families own. Nobody reads them together.</p>
+          
+        </li>
+        <li class="st-stepcard" style="--k:1">
+          
+          <h4 class="st-stepcard-title">Data</h4>
+          <p class="st-stepcard-text"><a href="https://doi.org/10.1038/s41597-023-02519-y" target="_blank" rel="noopener noreferrer">TIHM<span class="st-sr"> (opens in a new tab)</span></a>, an open dataset from an NHS trust in the UK, shows this kind of monitoring works at research scale. It covers 56 people living with dementia over 2,803 days, with door and motion sensors, sleep mats and vitals, plus alerts verified by clinicians. It set the shape of our model’s inputs. Larger cohorts such as NACC and ADNI need an application, which ruled them out for a weekend.</p>
+          
+        </li>
+        <li class="st-stepcard" style="--k:2">
+          
+          <h4 class="st-stepcard-title">Care</h4>
+          <p class="st-stepcard-text"><a href="https://www.alz.org/news/2026/facts-figures-report-brain-health" target="_blank" rel="noopener noreferrer">Nearly 13 million unpaid family members and friends<span class="st-sr"> (opens in a new tab)</span></a> cared for someone with dementia in the US last year, giving more than 19 billion hours of care. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12063063/" target="_blank" rel="noopener noreferrer">Most people with dementia live with at least one other condition<span class="st-sr"> (opens in a new tab)</span></a>, and medicines from different doctors can interact in ways that look like memory decline. The product’s clinician brief was designed around that.</p>
+          
+        </li></ol></div></div></div>
+      </section>
+      <section class="st-chapter st-layout-wide" id="gaps" data-chapter="gaps" data-stage="" aria-labelledby="gaps-title" tabindex="-1">
+        <div class="st-chapter-inner">
+      <div class="st-text">
+        <p class="st-eyebrow st-reveal" style="--i:0"><span class="st-num">04</span></p>
+        <h3 class="st-heading st-reveal" id="gaps-title" style="--i:0">Breaking down the need, in two days.</h3>
+        <div class="st-body st-reveal" style="--i:1"><p>Before designing anything, I broke the space down: who carries the work, what each kind of tool covers, and where it falls short. Each angle narrowed who the product was for and what it was allowed to claim, and the gaps showed where Mandos fits.</p></div>
+        
+        <p class="st-insight st-reveal" style="--i:2"><span class="st-insight-label">Finding</span>The constraint made the product sharper. “Never diagnose” lowered the regulatory risk, settled the consent question, and gave every screen one test: does this help the doctor see the pattern sooner?</p>
+      </div><div class="st-visuals"><div class="st-visual st-visual--step-cards st-reveal" style="--i:2"><ol class="st-stepcards" role="list" style="--n:4" aria-label="Four angles on the need, ending at where Mandos fits: the fastest path to a doctor’s evaluation">
+        <li class="st-stepcard" style="--k:0">
+          <p class="st-stepcard-num"><span class="st-sr">Angle </span>01</p>
+          <h4 class="st-stepcard-title">A caregiver’s voice diary</h4>
+          
+          <dl class="st-stepcard-fields"><div><dt>Who it serves</dt><dd>The caregiver</dd></div><div><dt>What it covers</dt><dd>Voice notes become tagged timeline entries and a one-page summary for the neurologist.</dd></div><div><dt>The gap</dt><dd>It depends on a tired caregiver remembering to log.</dd></div></dl>
+        </li>
+        <li class="st-stepcard" style="--k:1">
+          <p class="st-stepcard-num"><span class="st-sr">Angle </span>02</p>
+          <h4 class="st-stepcard-title">The patient on their own</h4>
+          
+          <dl class="st-stepcard-fields"><div><dt>Who it serves</dt><dd>The patient, using the phone alone</dd></div><div><dt>What it covers</dt><dd>Early-stage patients can manage this themselves.</dd></div><div><dt>The gap</dt><dd>The worry and the work sit with the family.</dd></div></dl>
+        </li>
+        <li class="st-stepcard" style="--k:2">
+          <p class="st-stepcard-num"><span class="st-sr">Angle </span>03</p>
+          <h4 class="st-stepcard-title">Every signal, for the whole care circle</h4>
+          
+          <dl class="st-stepcard-fields"><div><dt>Who it serves</dt><dd>The whole care circle</dd></div><div><dt>What it covers</dt><dd>Health records, wearables, home sensors and everyone involved in care.</dd></div><div><dt>The gap</dt><dd>Powerful, but it reads like a dashboard with no single job.</dd></div></dl>
+        </li>
+        <li class="st-stepcard is-final" style="--k:3">
+          <p class="st-stepcard-num"><span class="st-sr">Angle </span>04</p>
+          <h4 class="st-stepcard-title">Where Mandos fits: the fastest path to a doctor’s evaluation</h4>
+          
+          <dl class="st-stepcard-fields"><div><dt>Who it serves</dt><dd>Early-onset and pre-diagnosis. Robert is 58 and consents for himself.</dd></div><div><dt>What it does</dt><dd>One job: get the right evidence to a doctor sooner.</dd></div><div><dt>What it never does</dt><dd>Diagnose.</dd></div></dl>
+        </li></ol></div></div><div class="st-media"><figure class="st-figure st-reveal " style="--i:3"><div class="st-placeholder" style="aspect-ratio:16 / 9" role="img" aria-label="Image placeholder: IMAGE (recommended): build-figma.png, the Figma canvas zoomed out to show how the design evolved"><span>IMAGE (recommended): build-figma.png, the Figma canvas zoomed out to show how the design evolved</span></div></figure></div></div>
+      </section>
+      <section class="st-chapter st-layout-quote st-visual-only" id="insight" data-chapter="insight" data-stage="" aria-labelledby="insight-title" tabindex="-1">
+        <div class="st-chapter-inner">
+      <div class="st-text">
+        <p class="st-eyebrow st-reveal" style="--i:0"><span class="st-num">05</span></p>
+        <h3 class="st-heading st-reveal" id="insight-title" style="--i:0">No single device sees the pattern.</h3>
+        <div class="st-body st-reveal" style="--i:1"><p>One bad night means nothing. More naps, fewer steps and a higher heart rate asleep, all moving in the same week against his own normal, is worth raising.</p></div>
+        
+      <blockquote class="st-quote st-reveal" style="--i:2">
+        <p>Alone, each signal is noise. Together, it’s a pattern worth a doctor’s look.</p>
+        
+      </blockquote>
+        
+      </div><div class="st-visuals"><div class="st-visual st-visual--flow st-reveal" style="--i:2">
+      <figure class="st-flow" style="--n:3">
+        <ol class="st-flow-stages" role="list" aria-label="Five sources flow into one model, then into one brief for the doctor">
+      <li class="st-flow-stage" style="--k:0">
+        <p class="st-flow-label">Five sources</p>
+        <ul class="st-flow-nodes" role="list">
+      <li class="st-flow-node">
+        
+        <span class="st-flow-title">Watch</span>
+        
+      </li>
+      <li class="st-flow-node">
+        
+        <span class="st-flow-title">Sleep mat</span>
+        
+      </li>
+      <li class="st-flow-node">
+        
+        <span class="st-flow-title">Door sensor</span>
+        
+      </li>
+      <li class="st-flow-node">
+        
+        <span class="st-flow-title">Health records</span>
+        
+      </li>
+      <li class="st-flow-node">
+        
+        <span class="st-flow-title">Family notes</span>
+        
+      </li></ul>
+      </li><li class="st-flow-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></li>
+      <li class="st-flow-stage" style="--k:1">
+        <p class="st-flow-label">One model</p>
+        <ul class="st-flow-nodes" role="list">
+      <li class="st-flow-node is-strong">
+        
+        <span class="st-flow-title">His normal</span>
+        <span class="st-flow-text">Compares Robert to himself</span>
+      </li></ul>
+      </li><li class="st-flow-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></li>
+      <li class="st-flow-stage" style="--k:2">
+        <p class="st-flow-label">One brief</p>
+        <ul class="st-flow-nodes" role="list">
+      <li class="st-flow-node">
+        
+        <span class="st-flow-title">Clinician brief</span>
+        <span class="st-flow-text">What changed, shared before the visit</span>
+      </li></ul>
+      </li></ol>
+        
+        
+      </figure></div></div></div>
+      </section>
+      <section class="st-chapter st-layout-wide" id="model" data-chapter="model" data-stage="" aria-labelledby="model-title" tabindex="-1">
+        <div class="st-chapter-inner">
+      <div class="st-text">
+        <p class="st-eyebrow st-reveal" style="--i:0"><span class="st-num">06</span></p>
+        <h3 class="st-heading st-reveal" id="model-title" style="--i:0">The model compares Robert to himself.</h3>
+        <div class="st-body st-reveal" style="--i:1"><p>Instead of comparing Robert to population averages, Mandos compares him to himself.</p><p>It runs as a Python job on <a href="https://modal.com" target="_blank" rel="noopener noreferrer">Modal<span class="st-sr"> (opens in a new tab)</span></a>, with a copy inside the app as a fail-safe. I chose a simple statistic that can be explained over a black box, on purpose: the family and the doctor both need to see why something was flagged.</p></div>
+        
+        
+      </div><div class="st-visuals"><div class="st-visual st-visual--journey st-reveal" style="--i:2"><ol class="st-journey" role="list" style="--n:4">
+      <li class="st-stop" style="--k:0">
+        <span class="st-stop-dot" aria-hidden="true"></span>
+        <span class="st-stop-num" aria-hidden="true">01</span>
+        <p class="st-stop-label">Features</p>
+        <p class="st-stop-text">Each day becomes 7 numbers: sleep hours, times up at night, door opens at night, heart rate asleep, steps, nap minutes and missed doses.</p>
+      </li>
+      <li class="st-stop" style="--k:1">
+        <span class="st-stop-dot" aria-hidden="true"></span>
+        <span class="st-stop-num" aria-hidden="true">02</span>
+        <p class="st-stop-label">Learn his normal</p>
+        <p class="st-stop-text">From his first few weeks, the model learns his usual value for each one and how much he normally varies.</p>
+      </li>
+      <li class="st-stop" style="--k:2">
+        <span class="st-stop-dot" aria-hidden="true"></span>
+        <span class="st-stop-num" aria-hidden="true">03</span>
+        <p class="st-stop-label">Score</p>
+        <p class="st-stop-text">Each day gets a drift score for how far it sits from his normal, across all 7 signals together.</p>
+      </li>
+      <li class="st-stop" style="--k:3">
+        <span class="st-stop-dot" aria-hidden="true"></span>
+        <span class="st-stop-num" aria-hidden="true">04</span>
+        <p class="st-stop-label">Flag</p>
+        <p class="st-stop-text">A day scoring 2.5 or more is flagged, and left out of what the model learns, so a slow decline can’t quietly become “his normal”. After several flagged days in a row, it names the signals that moved most for the doctor’s brief.</p>
+      </li></ol></div></div><div class="st-media"><figure class="st-figure st-reveal " style="--i:3"><div class="st-placeholder" style="aspect-ratio:9 / 16" role="img" aria-label="Image placeholder: mandos-patterns.png, drift chart showing four days above his normal"><span>IMAGE: mandos-patterns.png, drift chart showing four days above his normal</span></div></figure></div></div>
+      </section>
+      <section class="st-chapter st-layout-wide st-visual-only" id="results" data-chapter="results" data-stage="" aria-labelledby="results-title" tabindex="-1">
+        <div class="st-chapter-inner">
+      <div class="st-text">
+        <p class="st-eyebrow st-reveal" style="--i:0"><span class="st-num">07</span><span class="st-stage">Work in progress</span></p>
+        <h3 class="st-heading st-reveal" id="results-title" style="--i:0">I tested it on real data. It doesn’t predict anything yet.</h3>
+        <div class="st-body st-reveal" style="--i:1"><p>The demo runs on sample data for a fictional family. So I tested the same method on <a href="https://zenodo.org/records/7622128" target="_blank" rel="noopener noreferrer">TIHM<span class="st-sr"> (opens in a new tab)</span></a>, real at-home data from the NHS. It ran end to end on 47 people and 2,018 days. It also told me something I didn’t want to hear: it doesn’t predict anything yet. Clinician-marked events were no more likely after a flagged day than after a normal one.</p></div>
+        
+        <p class="st-insight st-reveal" style="--i:2"><span class="st-insight-label">Finding</span>That’s a real result, and a useful one. Daily sensor counts on their own aren’t enough. Night-time door events and night activity carried the strongest hints. The missing context is what the rest of Mandos was built to collect: Robert’s own voice check-ins and what his family notices. The case for keeping the family in the loop is stronger, not weaker.</p>
+      </div><div class="st-visuals"><div class="st-visual st-visual--results st-reveal" style="--i:2">
+      <figure class="st-results">
+        <div class="st-results-head">
+          <p class="st-results-tag"><i class="fas fa-circle-dot" aria-hidden="true"></i>Work in progress</p>
+          <p class="st-results-title">TIHM test: 47 people, 2,018 days</p>
+        </div>
+        
+      <div class="st-results-bars">
+        <p class="st-results-bars-title">Days followed by a clinician-marked event within 3 days</p>
+        <ul role="list">
+          <li class="st-results-bar is-strong" style="--v:0.370;--k:0">
+            <span class="st-results-bar-label">Flagged days</span>
+            <span class="st-results-bar-track" aria-hidden="true"><span class="st-results-bar-fill"></span></span>
+            <span class="st-results-bar-value">37%</span>
+          </li>
+          <li class="st-results-bar" style="--v:0.400;--k:1">
+            <span class="st-results-bar-label">All other days</span>
+            <span class="st-results-bar-track" aria-hidden="true"><span class="st-results-bar-fill"></span></span>
+            <span class="st-results-bar-value">40%</span>
+          </li></ul>
+      </div>
+        <div class="st-results-table-wrap"><table class="st-results-table"><caption class="st-sr">Three approaches tested on TIHM, and their results</caption><thead><tr><th scope="col">Approach</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Personal baseline, flag at 2.5</th><td>Flagged 30% of days. 37% of flagged days were followed by an event within 3 days, compared with 40% of other days.</td></tr><tr><th scope="row">Stricter: 2 or more signals, agitation events only</th><td>Flagged 10% of days. Still at chance.</td></tr><tr><th scope="row">Trained models, tested on people they hadn’t seen</th><td>AUC 0.50 (logistic regression) and 0.55 (gradient boosting), where 0.50 is chance.</td></tr></tbody></table></div>
+        <figcaption>My TIHM run, December 2026.</figcaption>
+      </figure></div></div></div>
+      </section>
+      <section class="st-chapter st-layout-rounds st-frame-phone" id="product" data-chapter="product" data-stage="" aria-labelledby="product-title" tabindex="-1">
+        <div class="st-chapter-inner">
+      
+      <div class="st-text">
+        <p class="st-eyebrow st-reveal" style="--i:0"><span class="st-num">08</span></p>
+        <h3 class="st-heading st-reveal" id="product-title" style="--i:0">One family, two views.</h3>
+        <div class="st-body st-reveal" style="--i:1"><p>A switch at the top moves between Maria (caregiver) and Robert (patient). Each screen is tied to a person.</p><p>All people and health data in the demo are fictional. Mandos is not a medical device and never diagnoses.</p></div>
+        
+        
+      </div>
+      <ol class="st-rounds" role="list" data-rounds>
+      <li class="st-round" data-round="0">
+        <p class="st-round-kicker">Screen 1</p>
+        <p class="st-round-label">Onboarding</p>
+        <p class="st-round-text">Connect devices and records, invite the care circle, and Robert says yes to exactly what he shares.</p>
+        
+        
+        
+        <div class="st-phone st-frame-inline"><div class="st-phone-screen"><div class="st-placeholder" style="aspect-ratio:9 / 19.5" role="img" aria-label="Image placeholder: mandos-onboarding.png"><span>IMAGE: mandos-onboarding.png</span></div></div></div>
+      </li>
+      <li class="st-round" data-round="1">
+        <p class="st-round-kicker">Screen 2</p>
+        <p class="st-round-label">Today (Maria)</p>
+        <p class="st-round-text">Last night at a glance, a voice note button, and a drift alert that links to its evidence.</p>
+        
+        
+        
+        <div class="st-phone st-frame-inline"><div class="st-phone-screen"><div class="st-placeholder" style="aspect-ratio:9 / 19.5" role="img" aria-label="Image placeholder: mandos-today.png"><span>IMAGE: mandos-today.png</span></div></div></div>
+      </li>
+      <li class="st-round" data-round="2">
+        <p class="st-round-kicker">Screen 3</p>
+        <p class="st-round-label">Patterns</p>
+        <p class="st-round-text">The drift chart and the three signals that moved most, in plain words.</p>
+        
+        
+        
+        <div class="st-phone st-frame-inline"><div class="st-phone-screen"><div class="st-placeholder" style="aspect-ratio:9 / 19.5" role="img" aria-label="Image placeholder: mandos-patterns.png"><span>IMAGE: mandos-patterns.png</span></div></div></div>
+      </li>
+      <li class="st-round" data-round="3">
+        <p class="st-round-kicker">Screen 4</p>
+        <p class="st-round-label">Family</p>
+        <p class="st-round-text">The whole care circle in one thread. Ask “How did Dad sleep?” and get an answer from his data.</p>
+        
+        
+        
+        <div class="st-phone st-frame-inline"><div class="st-phone-screen"><div class="st-placeholder" style="aspect-ratio:9 / 19.5" role="img" aria-label="Image placeholder: mandos-family.png"><span>IMAGE: mandos-family.png</span></div></div></div>
+      </li>
+      <li class="st-round" data-round="4">
+        <p class="st-round-kicker">Screen 5</p>
+        <p class="st-round-label">Clinician brief</p>
+        <p class="st-round-text">One page for his doctor: what changed and three numbers, shared before the visit.</p>
+        
+        
+        
+        <div class="st-phone st-frame-inline"><div class="st-phone-screen"><div class="st-placeholder" style="aspect-ratio:9 / 19.5" role="img" aria-label="Image placeholder: mandos-brief.png"><span>IMAGE: mandos-brief.png</span></div></div></div>
+      </li>
+      <li class="st-round" data-round="5">
+        <p class="st-round-kicker">Screen 6</p>
+        <p class="st-round-label">Robert’s home</p>
+        <p class="st-round-text">A simple daily check-in by voice. He’s a participant, not a subject.</p>
+        
+        
+        
+        <div class="st-phone st-frame-inline"><div class="st-phone-screen"><div class="st-placeholder" style="aspect-ratio:9 / 19.5" role="img" aria-label="Image placeholder: mandos-dad-home.png"><span>IMAGE: mandos-dad-home.png</span></div></div></div>
+      </li>
+      <li class="st-round" data-round="6">
+        <p class="st-round-kicker">Screen 7</p>
+        <p class="st-round-label">Readiness (optional)</p>
+        <p class="st-round-text">How complete the picture is before the appointment.</p>
+        
+        
+        
+        <div class="st-phone st-frame-inline"><div class="st-phone-screen"><div class="st-placeholder" style="aspect-ratio:9 / 19.5" role="img" aria-label="Image placeholder: mandos-readiness.png"><span>IMAGE: mandos-readiness.png</span></div></div></div>
+      </li></ol>
+      <div class="st-rounds-stage">
+        <div class="st-phone "><div class="st-phone-screen">
+      <div class="st-screen is-active" data-screen="0"><div class="st-placeholder" style="aspect-ratio:9 / 19.5" role="img" aria-label="Image placeholder: mandos-onboarding.png"><span>IMAGE: mandos-onboarding.png</span></div></div>
+      <div class="st-screen" data-screen="1"><div class="st-placeholder" style="aspect-ratio:9 / 19.5" role="img" aria-label="Image placeholder: mandos-today.png"><span>IMAGE: mandos-today.png</span></div></div>
+      <div class="st-screen" data-screen="2"><div class="st-placeholder" style="aspect-ratio:9 / 19.5" role="img" aria-label="Image placeholder: mandos-patterns.png"><span>IMAGE: mandos-patterns.png</span></div></div>
+      <div class="st-screen" data-screen="3"><div class="st-placeholder" style="aspect-ratio:9 / 19.5" role="img" aria-label="Image placeholder: mandos-family.png"><span>IMAGE: mandos-family.png</span></div></div>
+      <div class="st-screen" data-screen="4"><div class="st-placeholder" style="aspect-ratio:9 / 19.5" role="img" aria-label="Image placeholder: mandos-brief.png"><span>IMAGE: mandos-brief.png</span></div></div>
+      <div class="st-screen" data-screen="5"><div class="st-placeholder" style="aspect-ratio:9 / 19.5" role="img" aria-label="Image placeholder: mandos-dad-home.png"><span>IMAGE: mandos-dad-home.png</span></div></div>
+      <div class="st-screen" data-screen="6"><div class="st-placeholder" style="aspect-ratio:9 / 19.5" role="img" aria-label="Image placeholder: mandos-readiness.png"><span>IMAGE: mandos-readiness.png</span></div></div></div></div>
+        <p class="st-stage-label" data-stage-label aria-hidden="true">Onboarding</p>
+      </div></div>
+      </section>
+      <section class="st-chapter st-layout-wide" id="ai-build" data-chapter="ai-build" data-stage="" aria-labelledby="ai-build-title" tabindex="-1">
+        <div class="st-chapter-inner">
+      <div class="st-text">
+        <p class="st-eyebrow st-reveal" style="--i:0"><span class="st-num">09</span></p>
+        <h3 class="st-heading st-reveal" id="ai-build-title" style="--i:0">I built it end to end by directing AI tools.</h3>
+        <div class="st-body st-reveal" style="--i:1"><p>I’m a product designer, and I built Mandos end to end by directing AI tools: research, model, app, voice and deployment, over the two days of the hackathon.</p></div>
+        
+        <p class="st-insight st-reveal" style="--i:2"><span class="st-insight-label">What AI did and didn’t do</span>AI wrote most of the code, and I made the product decisions: who it’s for, what it’s allowed to claim, what to cut, and when the evidence wasn’t good enough.</p>
+      </div><div class="st-visuals"><div class="st-visual st-visual--flow st-reveal" style="--i:2">
+      <figure class="st-flow has-feeds" style="--n:5">
+        <ol class="st-flow-stages" role="list" aria-label="Build workflow: research with Claude, design in Figma, build with Claude Code, GitHub, then Vercel. Modal and ElevenLabs feed the app.">
+      <li class="st-flow-stage" style="--k:0">
+        
+        <ul class="st-flow-nodes" role="list">
+      <li class="st-flow-node">
+        
+        <span class="st-flow-title">Research</span>
+        <span class="st-flow-text">with Claude</span>
+      </li></ul>
+      </li><li class="st-flow-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></li>
+      <li class="st-flow-stage" style="--k:1">
+        
+        <ul class="st-flow-nodes" role="list">
+      <li class="st-flow-node">
+        
+        <span class="st-flow-title">Design</span>
+        <span class="st-flow-text">in Figma</span>
+      </li></ul>
+      </li><li class="st-flow-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></li>
+      <li class="st-flow-stage" style="--k:2">
+        
+        <ul class="st-flow-nodes" role="list">
+      <li class="st-flow-node">
+        
+        <span class="st-flow-title">Build</span>
+        <span class="st-flow-text">with Claude Code</span>
+      </li></ul>
+      </li><li class="st-flow-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></li>
+      <li class="st-flow-stage" style="--k:3">
+        
+        <ul class="st-flow-nodes" role="list">
+      <li class="st-flow-node">
+        
+        <span class="st-flow-title">GitHub</span>
+        <span class="st-flow-text">version control</span>
+      </li></ul>
+      </li><li class="st-flow-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></li>
+      <li class="st-flow-stage" style="--k:4">
+        
+        <ul class="st-flow-nodes" role="list">
+      <li class="st-flow-node is-strong">
+        
+        <span class="st-flow-title">Vercel</span>
+        <span class="st-flow-text">the live app</span>
+      </li></ul>
+      </li></ol>
+        
+      <div class="st-flow-feeds">
+        <p class="st-flow-label">Feeding the app</p>
+        <ul class="st-flow-nodes st-flow-nodes--row" role="list">
+      <li class="st-flow-node">
+        
+        <span class="st-flow-title">Modal</span>
+        <span class="st-flow-text">the model</span>
+      </li>
+      <li class="st-flow-node">
+        
+        <span class="st-flow-title">ElevenLabs</span>
+        <span class="st-flow-text">voice</span>
+      </li></ul>
+      </div>
+        
+      </figure></div><div class="st-visual st-visual--results st-reveal" style="--i:2">
+      <figure class="st-results">
+        
+        
+        <div class="st-results-table-wrap"><table class="st-results-table"><caption class="st-sr">Tools and what each one did</caption><thead><tr><th scope="col">Tool</th><th scope="col">What it did</th></tr></thead><tbody><tr><th scope="row">Claude and <a href="https://claude.com/claude-code" target="_blank" rel="noopener noreferrer">Claude Code<span class="st-sr"> (opens in a new tab)</span></a></th><td>My working partners across the project: research, finding and checking the dataset, strategy, pitch copy and checking every source. <a href="https://claude.com/claude-code" target="_blank" rel="noopener noreferrer">Claude Code<span class="st-sr"> (opens in a new tab)</span></a> wrote and changed the app’s code from plain-language direction, one step at a time, with me testing each step.</td></tr><tr><th scope="row">Figma</th><td>Visual design and the design system: colours, type and screens.</td></tr><tr><th scope="row">Next.js + TypeScript</th><td>The app itself, a phone-first web app.</td></tr><tr><th scope="row"><a href="https://modal.com" target="_blank" rel="noopener noreferrer">Modal<span class="st-sr"> (opens in a new tab)</span></a></th><td>Runs the personal-baseline model as a Python job in the cloud.</td></tr><tr><th scope="row"><a href="https://elevenlabs.io" target="_blank" rel="noopener noreferrer">ElevenLabs<span class="st-sr"> (opens in a new tab)</span></a></th><td>Speech to text for voice notes and Robert’s check-ins, called from a server route so the key stays private.</td></tr><tr><th scope="row"><a href="https://vercel.com" target="_blank" rel="noopener noreferrer">Vercel<span class="st-sr"> (opens in a new tab)</span></a></th><td>Hosting and automatic deploys from GitHub.</td></tr><tr><th scope="row">GitHub</th><td>Version control (private repo).</td></tr><tr><th scope="row">Python (pandas, scikit-learn)</th><td>The real-data test on TIHM.</td></tr></tbody></table></div>
+        
+      </figure></div></div><div class="st-media"><figure class="st-figure st-reveal " style="--i:3"><div class="st-placeholder" style="aspect-ratio:16 / 10" role="img" aria-label="Image placeholder: IMAGE (recommended): build-claude-code.png, a Claude Code session working on the app, cropped to the conversation"><span>IMAGE (recommended): build-claude-code.png, a Claude Code session working on the app, cropped to the conversation</span></div></figure></div></div>
+      </section>
+      <section class="st-chapter st-layout-wide st-visual-only" id="trust" data-chapter="trust" data-stage="" aria-labelledby="trust-title" tabindex="-1">
+        <div class="st-chapter-inner">
+      <div class="st-text">
+        <p class="st-eyebrow st-reveal" style="--i:0"><span class="st-num">10</span></p>
+        <h3 class="st-heading st-reveal" id="trust-title" style="--i:0">Trust is the core feature, not a settings page.</h3>
+        <div class="st-body st-reveal" style="--i:1"></div>
+        
+        
+      </div><div class="st-visuals"><div class="st-visual st-visual--step-cards st-reveal" style="--i:2"><ol class="st-stepcards" role="list" style="--n:3" aria-label="Trust principles">
+        <li class="st-stepcard" style="--k:0">
+          
+          <h4 class="st-stepcard-title">Observations, never diagnoses</h4>
+          <p class="st-stepcard-text">Every flag shows what it rests on and is framed for a doctor to evaluate. Not FDA cleared.</p>
+          
+        </li>
+        <li class="st-stepcard" style="--k:1">
+          
+          <h4 class="st-stepcard-title">Consent first</h4>
+          <p class="st-stepcard-text">Nothing is recorded or shared until Robert says yes, and he can change his mind at any time.</p>
+          
+        </li>
+        <li class="st-stepcard" style="--k:2">
+          
+          <h4 class="st-stepcard-title">Fail-safe</h4>
+          <p class="st-stepcard-text">If Mandos is down, each device’s own alerts keep working.</p>
+          
+        </li></ol></div></div></div>
+      </section>
+      <section class="st-chapter st-layout-centered" id="vision" data-chapter="vision" data-stage="" aria-labelledby="vision-title" tabindex="-1">
+        <div class="st-chapter-inner">
+      <div class="st-text">
+        <p class="st-eyebrow st-reveal" style="--i:0"><span class="st-num">11</span></p>
+        <h3 class="st-heading st-reveal" id="vision-title" style="--i:0">From one family to a research dataset.</h3>
+        <div class="st-body st-reveal" style="--i:1"><p>Today, Mandos helps one family get to a doctor sooner. The bigger idea is what happens when many families opt in.</p><p>Consented, long-term, at-home data from the years before a diagnosis is exactly what Alzheimer’s research lacks. TIHM shows that data like this can be collected. A product that families actually want to use could collect it at a scale that changes what we know about how the disease begins.</p></div>
+        
+        
+      </div></div>
+      </section>
+      <section class="st-chapter st-layout-wide st-visual-only" id="next-steps" data-chapter="next-steps" data-stage="" aria-labelledby="next-steps-title" tabindex="-1">
+        <div class="st-chapter-inner">
+      <div class="st-text">
+        <p class="st-eyebrow st-reveal" style="--i:0"><span class="st-num">12</span></p>
+        <h3 class="st-heading st-reveal" id="next-steps-title" style="--i:0">What comes next.</h3>
+        <div class="st-body st-reveal" style="--i:1"></div>
+        
+        
+      </div><div class="st-visuals"><div class="st-visual st-visual--step-cards st-reveal" style="--i:2"><ol class="st-stepcards st-stepcards--wrap" role="list" style="--n:6" aria-label="Next steps">
+        <li class="st-stepcard" style="--k:0">
+          <p class="st-stepcard-num"><span class="st-sr">Step </span>01</p>
+          <h4 class="st-stepcard-title">Richer signals</h4>
+          <p class="st-stepcard-text">Add Robert’s voice check-ins and family notes as model inputs, weight night-time door and activity signals, then re-test on TIHM.</p>
+          
+        </li>
+        <li class="st-stepcard" style="--k:1">
+          <p class="st-stepcard-num"><span class="st-sr">Step </span>02</p>
+          <h4 class="st-stepcard-title">Real AI chat and search</h4>
+          <p class="st-stepcard-text">Connect the Anthropic API so the family can ask Mandos open questions and search across notes, check-ins and records. Today, family chat answers from fixed templates. (Planned, not built.)</p>
+          
+        </li>
+        <li class="st-stepcard" style="--k:2">
+          <p class="st-stepcard-num"><span class="st-sr">Step </span>03</p>
+          <h4 class="st-stepcard-title">Bigger data</h4>
+          <p class="st-stepcard-text">Apply for access to larger cohorts such as NACC or ADNI.</p>
+          
+        </li>
+        <li class="st-stepcard" style="--k:3">
+          <p class="st-stepcard-num"><span class="st-sr">Step </span>04</p>
+          <h4 class="st-stepcard-title">Clinician testing</h4>
+          <p class="st-stepcard-text">Test the one-page brief with two or three neurologists.</p>
+          
+        </li>
+        <li class="st-stepcard" style="--k:4">
+          <p class="st-stepcard-num"><span class="st-sr">Step </span>05</p>
+          <h4 class="st-stepcard-title">Family research</h4>
+          <p class="st-stepcard-text">Interview families about what they would actually share, and with whom.</p>
+          
+        </li>
+        <li class="st-stepcard" style="--k:5">
+          <p class="st-stepcard-num"><span class="st-sr">Step </span>06</p>
+          <h4 class="st-stepcard-title">Research consent</h4>
+          <p class="st-stepcard-text">Design how families opt in to sharing data for research, separate from consent for care.</p>
+          
+        </li></ol></div></div></div>
+      </section>
+        <section class="st-panel st-metrics-section" aria-labelledby="st-metrics-title">
+          <h2 class="st-panel-title st-reveal" id="st-metrics-title" style="--i:0">By the numbers</h2>
+          <div class="st-reveal" style="--i:1"><ul class="st-metrics " role="list">
+        <li class="st-metric">
+          <p class="st-metric-value"><span class="st-count" data-value="2" data-dec="0" aria-hidden="true">2</span><span aria-hidden="true"></span><span class="st-sr">2</span></p>
+          <p class="st-metric-label">days, from brief to working demo</p>
+          
+        </li>
+        <li class="st-metric">
+          <p class="st-metric-value"><span class="st-count" data-value="7" data-dec="0" aria-hidden="true">7</span><span aria-hidden="true"></span><span class="st-sr">7</span></p>
+          <p class="st-metric-label">daily signals in his normal</p>
+          
+        </li>
+        <li class="st-metric">
+          <p class="st-metric-value"><span class="st-count" data-value="47" data-dec="0" aria-hidden="true">47</span><span aria-hidden="true"></span><span class="st-sr">47</span></p>
+          <p class="st-metric-label">real people in the model test</p>
+          <p class="st-metric-detail">TIHM, NHS at-home data</p>
+        </li>
+        <li class="st-metric">
+          <p class="st-metric-value"><span class="st-count" data-value="2018" data-dec="0" aria-hidden="true">2,018</span><span aria-hidden="true"></span><span class="st-sr">2,018</span></p>
+          <p class="st-metric-label">real days tested</p>
+          <p class="st-metric-detail">still at chance: work in progress</p>
+        </li></ul></div>
+        </section>
+        <section class="st-panel st-reflection" aria-labelledby="st-reflection-title">
+          <h2 class="st-panel-title st-reveal" id="st-reflection-title" style="--i:0">Reflection</h2>
+          <div class="st-reveal" style="--i:1"><p><mark class="st-todo">[PLACEHOLDER: DRAFT, Uma to review before publishing]</mark></p><p>Break the need down before designing. In two days we mapped who carries the work and where each kind of tool falls short, and that changed who the product was for before it changed what it looked like. The version that worked had the narrowest job: get the right evidence to a doctor sooner. Saying no to diagnosing made every later decision easier.</p><p>Design for autonomy that might change. Robert can still decide for himself, so consent had to be his, not his family’s. Designing for someone who has full control today, and may have less of it later, made trust the core feature rather than a settings page.</p><p>A designer can ship the whole thing. I directed AI tools through research, the model, the app, voice and deployment. The AI wrote most of the code. My job was the judgment: what to build, what to cut, and what we were allowed to claim.</p><p>A negative result is still a result. When I tested the model on real NHS home data, it didn’t predict anything yet. That was hard to see, but it sharpened the product. Sensors alone aren’t enough, and the human signals Mandos collects, Robert’s check-ins and his family’s notes, are the part worth building next.</p></div>
+        </section>
+        <section class="st-panel st-further" aria-labelledby="st-further-title">
+          <h2 class="st-panel-title st-reveal" id="st-further-title" style="--i:0">Credits and sources</h2>
+          <p class="st-further-intro st-reveal" style="--i:1">Team 23: Uma (design technologist, led the build), Nikolas Falco (research), Elaine Ho (product manager), Fahad Kiani (strategist).</p>
+          <ul class="st-further-list st-reveal" style="--i:1" role="list">
+        <li><a class="st-further-link" href="https://www.linkedin.com/posts/healthcareaiguy_900-applicants-100-builders-36-hours-activity-7535898630973603841-Z3SG" target="_blank" rel="noopener noreferrer">
+          <span class="st-further-title">Health Frontier NYC Hackathon</span>
+          <span class="st-further-meta">The event, December 4 to 5, 2026 · LinkedIn</span>
+          <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="st-sr"> (opens in a new tab)</span>
+        </a></li>
+        <li><a class="st-further-link" href="https://jamanetwork.com/journals/jama/article-abstract/2821669" target="_blank" rel="noopener noreferrer">
+          <span class="st-further-title">Blood Biomarkers to Detect Alzheimer Disease in Primary and Secondary Care</span>
+          <span class="st-further-meta">Palmqvist S. et al. · JAMA, 2024</span>
+          <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="st-sr"> (opens in a new tab)</span>
+        </a></li>
+        <li><a class="st-further-link" href="https://doi.org/10.1038/s41597-023-02519-y" target="_blank" rel="noopener noreferrer">
+          <span class="st-further-title">TIHM: An open dataset for remote healthcare monitoring in dementia</span>
+          <span class="st-further-meta">Palermo F. et al. · Scientific Data, 2023</span>
+          <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="st-sr"> (opens in a new tab)</span>
+        </a></li>
+        <li><a class="st-further-link" href="https://zenodo.org/records/7622128" target="_blank" rel="noopener noreferrer">
+          <span class="st-further-title">TIHM dataset</span>
+          <span class="st-further-meta">Surrey and Borders Partnership NHS Foundation Trust · CC BY 4.0 · Zenodo</span>
+          <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="st-sr"> (opens in a new tab)</span>
+        </a></li>
+        <li><a class="st-further-link" href="https://www.alz.org/news/2026/facts-figures-report-brain-health" target="_blank" rel="noopener noreferrer">
+          <span class="st-further-title">2026 Alzheimer’s Disease Facts and Figures</span>
+          <span class="st-further-meta">Alzheimer’s Association, 2026 · caregiver numbers</span>
+          <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="st-sr"> (opens in a new tab)</span>
+        </a></li>
+        <li><a class="st-further-link" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12063063/" target="_blank" rel="noopener noreferrer">
+          <span class="st-further-title">Bridging the Gaps in Dementia Care: A Call for Integrated Comorbidity Management</span>
+          <span class="st-further-meta">Canete J. · Health Science Reports, 2025 (cites Zhang et al. for the 87% comorbidity figure)</span>
+          <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="st-sr"> (opens in a new tab)</span>
+        </a></li>
+        <li><a class="st-further-link" href="https://caregiver-copilot-kappa.vercel.app/?demo" target="_blank" rel="noopener noreferrer">
+          <span class="st-further-title">Skip onboarding: open the demo at the drift alert</span>
+          <span class="st-further-meta">Live demo</span>
+          <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="st-sr"> (opens in a new tab)</span>
+        </a></li></ul>
+        </section>
+        <section class="st-next" aria-labelledby="st-next-title">
+          <h2 class="st-next-title" id="st-next-title">Next story</h2>
+          <a href="/work/kindred/" class="project-card st-next-card" data-project="kindred">
+            <div class="project-thumb"><img class="" src="/images/story/kindred/om-logo-800.jpg" alt="OpenMined logo and name" loading="lazy" decoding="async"></div>
+            <div class="project-body">
+              <h3>Securely training AI on private data</h3>
+              <p class="card-subtitle">OpenMined · CMU Capstone</p>
+            </div>
+          </a>
+        </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p class="footer-name">Uma Dhamija</p>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="https://github.com/umaracheldhamija" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/umadhamija" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://medium.com/@umaracheldhamija" target="_blank" rel="noopener noreferrer">Medium</a>
+        <button type="button" class="footer-resume-btn" data-action="view-resume" aria-label="View resume">View Resume</button>
+      </nav>
+      <p class="footer-copy">&copy; 2026 Uma Dhamija.</p>
+    </div>
+  </footer>
+
+  <script defer src="/script.js"></script>
+  <script>
+    (() => {
+
+      // ─── Easter egg ─────────────────────────────
+      const styleId = 'project-page-easter-egg-styles';
+      const poemLines = {
+        privacy: [
+          "privacy is not",
+          "the absence of data.",
+          "it's the presence",
+          "of control."
+        ],
+        website: [
+          "how you do one thing",
+          "is how you do everything"
+        ],
+        random: [
+          "ah, you found me",
+          "hidden in the quiet hours",
+          "where the shadows stretch and fold,",
+          "among the limitless, pressed-in pixels,",
+          "and the stories left untold."
+        ]
+      };
+      const secretPalette = ['var(--pastel-1)', 'var(--pastel-2)', 'var(--pastel-3)', 'var(--pastel-4)', 'var(--pastel-5)', 'var(--pastel-6)'];
+      let typedBuffer = '';
+      let cursorX = window.innerWidth / 2;
+      let cursorY = window.innerHeight / 2;
+      let activePoemOverlay = null;
+      let poemEscapeHandler = null;
+
+      if (!document.getElementById(styleId)) {
+        const style = document.createElement('style');
+        style.id = styleId;
+        style.textContent = `
+          @keyframes ripple-out {
+            0% { transform: scale(0); opacity: 0.7; }
+            100% { transform: scale(4); opacity: 0; }
+          }
+          @keyframes fadeInLine {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+          .easter-poem-overlay {
+            position: fixed; inset: 0; z-index: 10000;
+            background: color-mix(in srgb, var(--shade) 92%, transparent);
+            display: flex; align-items: center; justify-content: center; padding: 2rem;
+          }
+          .easter-poem-content {
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            gap: 0.2rem; text-align: center;
+          }
+          .easter-poem-line {
+            opacity: 0; color: var(--on-shade); font-size: 1.4rem;
+            line-height: 2.2; font-style: italic;
+            animation: fadeInLine 0.8s ease forwards;
+          }
+          .easter-poem-close {
+            position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+            font-size: 0.75rem; opacity: 0.4; color: var(--on-shade);
+          }
+          .secret-ripple {
+            width: 120px; height: 120px; border-radius: 50%;
+            position: fixed; pointer-events: none; z-index: 9999;
+            animation: ripple-out 2s ease-out forwards; transform-origin: center center;
+          }
+          .secret-found-note {
+            position: fixed; left: 50%; bottom: 2rem; transform: translateX(-50%);
+            font-size: 0.85rem; font-style: italic; color: var(--text-secondary);
+            opacity: 0; transition: opacity 0.4s ease; z-index: 9999; pointer-events: none;
+          }
+        `;
+        document.head.appendChild(style);
+      }
+
+      const closePoemOverlay = () => {
+        if (!activePoemOverlay) return;
+        activePoemOverlay.remove();
+        activePoemOverlay = null;
+        if (poemEscapeHandler) {
+          document.removeEventListener('keydown', poemEscapeHandler);
+          poemEscapeHandler = null;
+        }
+      };
+
+      const openPoemOverlay = (poemKey) => {
+        const lines = poemLines[poemKey];
+        if (!lines) return;
+        closePoemOverlay();
+        const overlay = document.createElement('div');
+        overlay.className = 'easter-poem-overlay';
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        const content = document.createElement('div');
+        content.className = 'easter-poem-content';
+        lines.forEach((line, i) => {
+          const el = document.createElement('p');
+          el.className = 'easter-poem-line';
+          el.style.animationDelay = `${i * 0.6}s`;
+          el.textContent = line;
+          content.appendChild(el);
+        });
+        const hint = document.createElement('p');
+        hint.className = 'easter-poem-close';
+        hint.textContent = 'click anywhere to close';
+        overlay.appendChild(content);
+        overlay.appendChild(hint);
+        overlay.addEventListener('click', closePoemOverlay);
+        poemEscapeHandler = (e) => { if (e.key === 'Escape') closePoemOverlay(); };
+        document.addEventListener('keydown', poemEscapeHandler);
+        document.body.appendChild(overlay);
+        activePoemOverlay = overlay;
+      };
+
+      const attachPoemTrigger = (el, key) => {
+        if (!el) return;
+        el.style.cursor = 'pointer';
+        el.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); openPoemOverlay(key); });
+      };
+
+      document.querySelectorAll('[data-poem-trigger]').forEach(el => attachPoemTrigger(el, el.getAttribute('data-poem-trigger')));
+      document.querySelectorAll('.poem-trigger[data-poem]').forEach(el => attachPoemTrigger(el, el.getAttribute('data-poem')));
+
+      document.addEventListener('mousemove', (e) => { cursorX = e.clientX; cursorY = e.clientY; }, { passive: true });
+
+      const playSecretChime = async () => {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        try {
+          const ctx = playSecretChime.ctx || new Ctx();
+          playSecretChime.ctx = ctx;
+          if (ctx.state === 'suspended') await ctx.resume();
+          const notes = [
+            { frequency: 523, duration: 0.15, offset: 0 },
+            { frequency: 659, duration: 0.15, offset: 0.15 },
+            { frequency: 784, duration: 0.2,  offset: 0.3 }
+          ];
+          const now = ctx.currentTime;
+          notes.forEach(({ frequency, duration, offset }) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = frequency;
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            const t = now + offset;
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.linearRampToValueAtTime(0.08, t + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+            osc.start(t);
+            osc.stop(t + duration);
+          });
+        } catch (_) {}
+      };
+
+      const showSecretFoundNote = () => {
+        const note = document.createElement('p');
+        note.className = 'secret-found-note';
+        note.textContent = 'you found it';
+        document.body.appendChild(note);
+        requestAnimationFrame(() => { note.style.opacity = '1'; });
+        setTimeout(() => { note.style.opacity = '0'; }, 2000);
+        setTimeout(() => { note.remove(); }, 2400);
+      };
+
+      const triggerSecretExplosion = () => {
+        for (let i = 0; i < 12; i++) {
+          setTimeout(() => {
+            const ripple = document.createElement('span');
+            ripple.className = 'secret-ripple';
+            ripple.style.left = `${cursorX - 60}px`;
+            ripple.style.top  = `${cursorY - 60}px`;
+            ripple.style.background = secretPalette[Math.floor(Math.random() * secretPalette.length)];
+            document.body.appendChild(ripple);
+            ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+          }, i * 80);
+        }
+        playSecretChime();
+        setTimeout(showSecretFoundNote, 2200);
+      };
+
+      document.addEventListener('keydown', (e) => {
+        if (!e.key || e.key.length !== 1) return;
+        typedBuffer = `${typedBuffer}${e.key.toLowerCase()}`.slice(-6);
+        if (typedBuffer === 'secret') { triggerSecretExplosion(); typedBuffer = ''; }
+      });
+    })();
+  </script>
+</body>
+</html>
