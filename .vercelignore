@@ -1,0 +1,5 @@
+# Claude Code tooling: keep out of the deployed site (it would otherwise be publicly served)
+.claude/
+.mcp.json
+skills-lock.json
+CLAUDE.md
