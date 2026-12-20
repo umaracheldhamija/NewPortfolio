@@ -942,18 +942,6 @@ function setupHeroObserver() {
     (entries) => entries.forEach(e => {
       state.isInHero = e.isIntersecting;
 
-      // First time the hero is in view (on load, since the page opens on
-      // the bio) play a one-time blur/scale settle-in on the glass card,
-      // once the intro screen has faded so it isn't hidden behind it.
-      if (e.isIntersecting && !state.heroSettleInPlayed && !state.reducedMotion && !state.quietMode) {
-        state.heroSettleInPlayed = true;
-        whenIntroGone(() => {
-          dom.body.classList.add('intro-active');
-          requestAnimationFrame(() => requestAnimationFrame(() => {
-            dom.body.classList.remove('intro-active');
-          }));
-        });
-      }
     }),
     { threshold: 0 }
   );
@@ -2734,8 +2722,9 @@ function setupIntroScreen() {
   const screen = document.getElementById('intro-screen');
   if (!screen) return;
 
-  // Skip for reduced-motion users (purely decorative). Phones get it
-  // too: it plays once per session and any tap skips it.
+  // Skip for reduced-motion users (purely decorative). Phones, slow
+  // connections and low-power devices skip it too: the <head> script
+  // marks them with html.intro-skip before first paint.
   if (state.reducedMotion) {
     screen.classList.add('intro-hidden');
     return;
@@ -2752,8 +2741,8 @@ function setupIntroScreen() {
   const skipBtn = screen.querySelector('.intro-skip-btn');
 
   const TEXT      = 'Designing technology for better services';
-  const CHAR_MS   = 50;   // ms per character (about 2s to type the line)
-  const END_PAUSE = 1300; // ms to hold completed text before fading
+  const CHAR_MS   = 13;   // ms per character (about 0.5s to type the line)
+  const END_PAUSE = 250;  // ms to hold completed text before fading
 
   let isDone  = false;
   let isFading = false;
@@ -2795,7 +2784,7 @@ function setupIntroScreen() {
   skipBtn?.addEventListener('click', (e) => { e.stopPropagation(); finish(); });
   screen.addEventListener('click', finish, { once: true });
 
-  window.setTimeout(typeNext, 350);
+  window.setTimeout(typeNext, 100);
 }
 
 

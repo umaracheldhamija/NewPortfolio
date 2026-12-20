@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Uma Dhamija UX Designer specializing in human-centered design and brain-computer interfaces.">
+  <meta name="description" content="Uma Dhamija, product designer. Hardware, mobile, and AI products, from research to launch.">
   <meta name="theme-color" content="#F5F4F0">
-  <meta property="og:title" content="Uma Dhamija Experience Designer">
-  <meta property="og:description" content="UX Advocate • Interface Designer • NeuroTech Enthusiast • Kathak Dancer">
+  <meta property="og:title" content="Uma Dhamija, Product Designer">
+  <meta property="og:description" content="Hardware, mobile, and AI products, from research to launch.">
   <meta property="og:type" content="website">
-  <title>Uma Dhamija Design Engineer</title>
+  <title>Uma Dhamija, Product Designer</title>
   <!-- share:start (link previews; written by scripts/prerender.mjs, edit it there) -->
   <link rel="canonical" href="https://www.umadhamija.com/">
   <meta property="og:url" content="https://www.umadhamija.com/">
@@ -52,6 +52,15 @@
   <script>
     document.documentElement.classList.add('js');
     try { if (sessionStorage.getItem('intro-seen') === 'true') document.documentElement.classList.add('intro-skip'); } catch (e) {}
+    // The intro only plays on fast desktops. Phones, slow or data-saver
+    // connections and low-power devices go straight to the work.
+    (function () {
+      var c = navigator.connection || {};
+      var slowNet = c.saveData || /(^|-)2g|3g/.test(c.effectiveType || '');
+      var lowPower = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+      var phone = window.matchMedia('(max-width: 767px), (pointer: coarse)').matches;
+      if (slowNet || lowPower || phone) document.documentElement.classList.add('intro-skip');
+    })();
     setTimeout(function () {
       if (window.__siteReady) return;
       document.documentElement.classList.remove('js');
@@ -228,43 +237,10 @@
        ============================================ -->
 
   <section class="hero-section" id="hero" aria-label="Introduction">
-    <!-- Pressing the card splashes paint (setupPressSplash in script.js) -->
-    <div class="hero-content tilt-card" data-tilt-max="9">
-
+    <div class="hero-content">
       <h1 class="hero-name">Uma Dhamija</h1>
-      <p class="hero-tagline">Designing better experiences.</p>
-      <!-- What I do, then who I am outside work -->
-      <p class="hero-title">Product Designer (UI/UX & AI)</p>
-      <p class="hero-role"><span class="role">Human Computer Interaction Specialist</span></p>
-
-      <!-- Social links original URLs preserved -->
-      <div class="social-links" aria-label="Social links">
-        <a href="https://www.linkedin.com/in/umadhamija" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in new tab)" title="LinkedIn">
-          <i class="fab fa-linkedin-in" aria-hidden="true"></i>
-        </a>
-        <a href="https://github.com/umaracheldhamija" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in new tab)" title="GitHub">
-          <i class="fab fa-github" aria-hidden="true"></i>
-        </a>
-        <a href="https://www.behance.net/umadhamija" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Behance (opens in new tab)" title="Behance">
-          <i class="fab fa-behance" aria-hidden="true"></i>
-        </a>
-        <a href="https://medium.com/@umaracheldhamija" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Medium (opens in new tab)" title="Medium">
-          <i class="fab fa-medium" aria-hidden="true"></i>
-        </a>
-      </div>
-
-      <!-- CTA buttons -->
-      <div class="cta-group">
-        <a href="#work" class="btn btn-primary">
-          <span>View Case Studies</span>
-          <i class="fas fa-arrow-down" aria-hidden="true"></i>
-        </a>
-        <a href="Uma_Dhamija_Resume.pdf?v=20261220" class="btn btn-secondary" download aria-label="Download resume (PDF)">
-          <span>Download Resume</span>
-          <i class="fas fa-download" aria-hidden="true"></i>
-        </a>
-      </div>
-
+      <!-- One line: what I do. Keep it in step with the resume. -->
+      <p class="hero-tagline">I'm a product designer who designs and builds hardware, mobile, and AI products.</p>
     </div>
   </section>
 
@@ -279,12 +255,11 @@
        ============================================ -->
 
   <section class="section" id="work" aria-labelledby="work-title">
-    <div class="section-header" data-reveal>
-      <h2 class="section-title" id="work-title">Selected Works</h2>
-      <p class="section-intro" data-poem-trigger="website">Creating this website was also fun ;)</p>
-    </div>
+    <h2 class="sr-only" id="work-title">Selected work</h2>
 
-    <div class="projects-grid" id="projects-grid" data-reveal-stagger>
+    <!-- No scroll reveal here: these cards are the first thing on screen,
+         so they paint straight away instead of waiting for script.js -->
+    <div class="projects-grid" id="projects-grid">
 
           <!-- 1. OpenMined CMU Capstone -->
           <a href="work/kindred/" class="project-card tilt-card" data-tilt-max="6" data-project="kindred" data-story>
@@ -294,7 +269,8 @@
                 srcset="images/story/kindred/om-logo-800.jpg 800w, images/story/kindred/om-logo-1600.jpg 1600w"
                 sizes="(min-width: 769px) 560px, 100vw"
                 alt="OpenMined logo and name"
-                loading="lazy"
+                loading="eager"
+                fetchpriority="high"
                 decoding="async"
                 width="1600"
                 height="900"
@@ -330,7 +306,7 @@
                 srcset="images/story/care2care/upmc-800.jpg 800w, images/story/care2care/upmc-1600.jpg 1600w"
                 sizes="(min-width: 769px) 560px, 100vw"
                 alt="UPMC Magee Hospital Gynecologic Oncology Unit"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
                 width="1600"
                 height="742"
@@ -1015,6 +991,9 @@
           </a>
           <a href="https://github.com/umaracheldhamija" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
             <i class="fab fa-github" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.behance.net/umadhamija" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Behance" title="Behance">
+            <i class="fab fa-behance" aria-hidden="true"></i>
           </a>
           <a href="https://medium.com/@umaracheldhamija" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Medium" title="Medium">
             <i class="fab fa-medium" aria-hidden="true"></i>
