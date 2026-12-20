@@ -2,7 +2,7 @@
 
 My portfolio site: **[umadhamija.com](https://umadhamija.com)**
 
-I designed and built it myself in plain HTML, CSS and JavaScript, with no framework. It's deployed on Vercel.
+I designed it and built it with Claude Code, in plain HTML, CSS and JavaScript with no framework. It's deployed on Vercel.
 
 ## How it works
 
