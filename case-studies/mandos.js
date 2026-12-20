@@ -8,9 +8,8 @@
    isn't there. Never say Mandos predicts, detects, diagnoses or
    prevents Alzheimer's, and don't link the app's code repo (private).
 
-   Placeholders are marked [PLACEHOLDER: ...] or { placeholder } and
-   render as visible boxes until the images are in
-   images/story/mandos/.
+   App screens in images/story/mandos/ are cropped from the Mandos
+   app's own screenshots (public/screens in the app repo).
    ============================================ */
 
 (window.CaseStudies ||= {}).mandos = {
@@ -21,7 +20,7 @@
     title: 'Mandos',
     subtitle: "A model that learns the baseline of someone at risk of Alzheimer's, so the family notices before the crisis.",
     tags: ['Health Frontier NYC Hackathon', 'December 2026', 'Team of 4', 'Role: Design Technologist'],
-    hero: { placeholder: 'IMAGE: hero, Today, Patterns and Brief screens side by side (mandos-today.png, mandos-patterns.png, mandos-brief.png)', width: 1600, height: 900 },
+    hero: { src: 'images/story/mandos/hero-1600.jpg', srcset: 'images/story/mandos/hero-800.jpg 800w, images/story/mandos/hero-1600.jpg 1600w', alt: "Three Mandos screens: Maria's Today view, the Patterns drift chart and the clinician brief", width: 1600, height: 900 },
     cta: { label: 'Try the live demo', href: 'https://caregiver-copilot-kappa.vercel.app/?reset' },
     skipTo: { label: 'Skip to the product', chapter: 'product' },
   },
@@ -153,9 +152,6 @@
         ],
       },
       insight: { label: 'Finding', text: 'The constraint made the product sharper. “Never diagnose” lowered the regulatory risk, settled the consent question, and gave every screen one test: does this help the doctor see the pattern sooner?' },
-      media: [
-        { placeholder: 'IMAGE (recommended): build-figma.png, the Figma canvas zoomed out to show how the design evolved', ratio: '16 / 9' },
-      ],
     },
 
     {
@@ -198,7 +194,7 @@
         ],
       },
       media: [
-        { placeholder: 'IMAGE: mandos-patterns.png, drift chart showing four days above his normal', ratio: '9 / 16' },
+        { frame: 'phone', src: 'images/story/mandos/screen-patterns-690.jpg', alt: 'Patterns: the drift chart shows four days above his normal', width: 690, height: 1502 },
       ],
     },
 
@@ -247,13 +243,13 @@
         frame: 'phone',
         kicker: 'Screen',
         steps: [
-          { label: 'Onboarding', text: 'Connect devices and records, invite the care circle, and Robert says yes to exactly what he shares.', media: { placeholder: 'IMAGE: mandos-onboarding.png' } },
-          { label: 'Today (Maria)', text: 'Last night at a glance, a voice note button, and a drift alert that links to its evidence.', media: { placeholder: 'IMAGE: mandos-today.png' } },
-          { label: 'Patterns', text: 'The drift chart and the three signals that moved most, in plain words.', media: { placeholder: 'IMAGE: mandos-patterns.png' } },
-          { label: 'Family', text: 'The whole care circle in one thread. Ask “How did Dad sleep?” and get an answer from his data.', media: { placeholder: 'IMAGE: mandos-family.png' } },
-          { label: 'Clinician brief', text: 'One page for his doctor: what changed and three numbers, shared before the visit.', media: { placeholder: 'IMAGE: mandos-brief.png' } },
-          { label: 'Robert’s home', text: 'A simple daily check-in by voice. He’s a participant, not a subject.', media: { placeholder: 'IMAGE: mandos-dad-home.png' } },
-          { label: 'Readiness (optional)', text: 'How complete the picture is before the appointment.', media: { placeholder: 'IMAGE: mandos-readiness.png' } },
+          { label: 'Onboarding', text: 'Connect devices and records, invite the care circle, and Robert says yes to exactly what he shares.', media: { src: 'images/story/mandos/screen-onboarding-690.jpg', alt: 'Onboarding: All of your loved one’s care data in one place. Who’s setting this up? I’m caring for someone, or This is for me', width: 690, height: 1502 } },
+          { label: 'Today (Maria)', text: 'Last night at a glance, a voice note button, and a drift alert that links to its evidence.', media: { src: 'images/story/mandos/screen-today-690.jpg', alt: 'Maria’s Today screen: 6 h 50 m asleep with 3 wake-ups, and Dad left the house at 2:10 AM and came back at 2:24', width: 690, height: 1502 } },
+          { label: 'Patterns', text: 'The drift chart and the three signals that moved most, in plain words.', media: { src: 'images/story/mandos/screen-patterns-690.jpg', alt: 'Patterns: drifting from his normal for 4 days, with naps, steps and heart rate asleep shifting together', width: 690, height: 1502 } },
+          { label: 'Family', text: 'The whole care circle in one thread. Ask “How did Dad sleep?” and get an answer from his data.', media: { src: 'images/story/mandos/screen-family-690.jpg', alt: 'Family chat: Mandos posts last night’s door exit and the drift, and Sam and Grace reply', width: 690, height: 1502 } },
+          { label: 'Clinician brief', text: 'One page for his doctor: what changed and three numbers, shared before the visit.', media: { src: 'images/story/mandos/screen-brief-690.jpg', alt: 'Clinician brief for Dr. Okafor: what changed, with naps, steps and heart rate asleep, and three numbers', width: 690, height: 1502 } },
+          { label: 'Robert’s home', text: 'A simple daily check-in by voice. He’s a participant, not a subject.', media: { src: 'images/story/mandos/screen-dad-home-690.jpg', alt: 'Robert’s home: How are you doing today, Robert? with a Press and talk button, and a daily question', width: 690, height: 1494 } },
+          { label: 'Readiness (optional)', text: 'How complete the picture is before the appointment.', media: { src: 'images/story/mandos/screen-readiness-690.jpg', alt: 'Dad’s readiness before Dr. Okafor: 70% complete, with baseline learned, data collected, data needed and tests to consider', width: 690, height: 1502 } },
         ],
       },
     },
@@ -303,9 +299,6 @@
         },
       ],
       insight: { label: 'What AI did and didn’t do', text: 'AI wrote most of the code, and I made the product decisions: who it’s for, what it’s allowed to claim, what to cut, and when the evidence wasn’t good enough.' },
-      media: [
-        { placeholder: 'IMAGE (recommended): build-claude-code.png, a Claude Code session working on the app, cropped to the conversation', ratio: '16 / 10' },
-      ],
     },
 
     {
