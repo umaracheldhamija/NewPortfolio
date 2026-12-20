@@ -516,7 +516,7 @@
 
 .st-quote > p:first-child {
   font-family: var(--font-display);
-  font-style: italic;
+  font-style: normal;
   font-size: clamp(1.625rem, 1.15rem + 2vw, 2.75rem);
   line-height: 1.25;
   color: var(--text);
@@ -2492,8 +2492,9 @@
 }
 
 .st-reframe-to {
-  font-style: italic;
+  font-style: normal;
   color: var(--text);
+  font-weight: 600;
 }
 
 .st-reframe-caption {
