@@ -5154,7 +5154,7 @@ html:not(.js) #intro-screen { display: none !important; }
 #intro-screen.intro-fade {
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.4s var(--ease-smooth);
+  transition: opacity 0.6s var(--ease-smooth);
 }
 
 #intro-screen.intro-hidden {
