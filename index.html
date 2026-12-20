@@ -51,7 +51,8 @@
        everything as it is. -->
   <script>
     document.documentElement.classList.add('js');
-    try { if (sessionStorage.getItem('intro-seen') === 'true') document.documentElement.classList.add('intro-skip'); } catch (e) {}
+    // Intro plays once per visitor, ever: localStorage, not sessionStorage
+    try { if (localStorage.getItem('intro-seen') === 'true') document.documentElement.classList.add('intro-skip'); } catch (e) {}
     // The intro only plays on fast desktops. Phones, slow or data-saver
     // connections and low-power devices go straight to the work.
     (function () {
@@ -1088,7 +1089,7 @@
         <a href="https://medium.com/@umaracheldhamija" target="_blank" rel="noopener noreferrer">Medium</a>
         <button type="button" class="footer-resume-btn" data-action="view-resume" aria-label="View resume">View Resume</button>
       </nav>
-      <p class="footer-copy">&copy; 2026 Uma Dhamija.</p>
+      <p class="footer-copy">&copy; 2026 Uma Dhamija. <span data-poem-trigger="website">Creating this website was also fun ;)</span></p>
     </div>
   </footer>
 

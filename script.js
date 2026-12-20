@@ -2705,17 +2705,17 @@ function updateQuietIcon() {
 
 /* ============================================
    16a. INTRO LOADING SCREEN
-   Types out Uma's intro text on first visit per
-   session, then fades to reveal the bio.
+   Types out Uma's intro text on a visitor's first
+   visit only (localStorage), then fades to the work.
 
    Flow:
    1. Inline <script> in <head> adds html.intro-skip
-      immediately if sessionStorage says already seen.
+      immediately if localStorage says already seen.
    2. setupIntroScreen() bails early if skip class
       is present OR if reduced-motion is active.
    3. Otherwise: types text char-by-char, then fades.
-   4. Any click (or Skip button) completes immediately.
-   5. sessionStorage key set before fade starts.
+   4. Any click, tap, key or the Skip button ends it.
+   5. localStorage key set before fade starts.
    ============================================ */
 
 function setupIntroScreen() {
@@ -2730,7 +2730,8 @@ function setupIntroScreen() {
     return;
   }
 
-  // Already seen this session (set by inline script in <head>)
+  // Already seen, or a phone / slow / low-power device (set by the
+  // inline script in <head>)
   if (document.documentElement.classList.contains('intro-skip')) {
     screen.classList.add('intro-hidden');
     return;
@@ -2741,8 +2742,8 @@ function setupIntroScreen() {
   const skipBtn = screen.querySelector('.intro-skip-btn');
 
   const TEXT      = 'Designing technology for better services';
-  const CHAR_MS   = 13;   // ms per character (about 0.5s to type the line)
-  const END_PAUSE = 250;  // ms to hold completed text before fading
+  const CHAR_MS   = 35;   // ms per character (about 1.4s to type the line)
+  const END_PAUSE = 1800; // ms to hold the finished line so it can be read
 
   let isDone  = false;
   let isFading = false;
@@ -2750,7 +2751,8 @@ function setupIntroScreen() {
   function fadeOut() {
     if (isFading) return;
     isFading = true;
-    try { sessionStorage.setItem('intro-seen', 'true'); } catch (_) {}
+    document.removeEventListener('keydown', onKey);
+    try { localStorage.setItem('intro-seen', 'true'); } catch (_) {}
     screen.classList.add('intro-fade');
     screen.addEventListener('transitionend', (e) => {
       if (e.propertyName === 'opacity') screen.classList.add('intro-hidden');
@@ -2784,7 +2786,15 @@ function setupIntroScreen() {
   skipBtn?.addEventListener('click', (e) => { e.stopPropagation(); finish(); });
   screen.addEventListener('click', finish, { once: true });
 
-  window.setTimeout(typeNext, 100);
+  // Any key also skips (Tab and modifier keys alone don't count)
+  function onKey(e) {
+    if (['Tab', 'Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return;
+    document.removeEventListener('keydown', onKey);
+    finish();
+  }
+  document.addEventListener('keydown', onKey);
+
+  window.setTimeout(typeNext, 300);
 }
 
 
