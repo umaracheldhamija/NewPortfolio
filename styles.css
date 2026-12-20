@@ -1356,7 +1356,7 @@ body.intro-active .hero-content {
   margin-bottom: var(--sp-4);
 }
 
-/* Tagline, then the professional role, then a quieter personal line */
+/* One-sentence intro under the name */
 .hero-tagline {
   font-family: var(--font-display);
   font-size: clamp(1.25rem, 1rem + 1vw, 1.625rem);
@@ -1365,30 +1365,9 @@ body.intro-active .hero-content {
   letter-spacing: -0.01em;
   color: var(--text-primary);
   line-height: 1.35;
-  max-width: 46rem;
-  margin: 0 auto var(--sp-2);
-}
-
-.hero-title {
-  font-size: clamp(0.82rem, 1.2vw, 0.95rem);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent-primary);
-  font-weight: 700;
-  line-height: 1.6;
-  margin: var(--sp-4) auto var(--sp-1);
-}
-
-.hero-role {
-  font-size: clamp(0.82rem, 1.2vw, 0.95rem);
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
-  font-weight: 500;
-  line-height: 1.9;
-  max-width: 46rem;
+  max-width: 34rem;
   margin: 0 auto var(--sp-6);
-  /* Wraps on phones; balance gives two even lines ("Human Computer /
-     Interaction Specialist") instead of one word alone on the last */
+  /* Even line lengths when it wraps, no single word on the last line */
   text-wrap: balance;
 }
 
@@ -5657,8 +5636,6 @@ body[data-project="electric-scooters"] .tilt-card:hover {
 
   /* Sizes set outside the type scale (the tagline is display type,
      already larger) */
-  .hero-title,
-  .hero-role,
   .card-badge,
   .card-label,
   .education-school {
