@@ -6,7 +6,7 @@
    Source: Uma's Mandos build brief (December 8, 2026). Every number
    on this page comes from that brief's fact sheet; add none that
    isn't there. Never say Mandos predicts, detects, diagnoses or
-   prevents Alzheimer's, and don't link the app's code repo (private).
+   prevents Alzheimer's, and don't link the app's code repo.
 
    App screens in images/story/mandos/ are cropped from the Mandos
    app's own screenshots (public/screens in the app repo).
@@ -287,7 +287,7 @@
             ['Modal', 'Runs the personal-baseline model as a Python job in the cloud.'],
             ['ElevenLabs', 'Speech to text for voice notes and Robert’s check-ins, called from a server route so the key stays private.'],
             ['Vercel', 'Hosting and automatic deploys from GitHub.'],
-            ['GitHub', 'Version control (private repo).'],
+            ['GitHub', 'Version control.'],
             ['Python (pandas, scikit-learn)', 'The real-data test on TIHM.'],
           ],
           links: {
@@ -364,7 +364,6 @@
   reflection: {
     heading: 'Reflection',
     lines: [
-      '[PLACEHOLDER: DRAFT, Uma to review before publishing]',
       'Break the need down before designing. In two days we mapped who carries the work and where each kind of tool falls short, and that changed who the product was for before it changed what it looked like. The version that worked had the narrowest job: get the right evidence to a doctor sooner. Saying no to diagnosing made every later decision easier.',
       'Design for autonomy that might change. Robert can still decide for himself, so consent had to be his, not his family’s. Designing for someone who has full control today, and may have less of it later, made trust the core feature rather than a settings page.',
       'A designer can ship the whole thing. I directed AI tools through research, the model, the app, voice and deployment. The AI wrote most of the code. My job was the judgment: what to build, what to cut, and what we were allowed to claim.',
