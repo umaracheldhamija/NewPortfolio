@@ -364,12 +364,12 @@
   },
 
   next: {
-    name: 'MeditationWise',
-    homeCard: 'meditationwise',
-    href: '/work/meditationwise/',
+    name: 'Mandos',
+    homeCard: 'mandos',
+    href: '/work/mandos/',
     story: true,
-    title: 'An app for finding meditation practices by need and tradition.',
-    subtitle: 'MeditationWise',
-    image: { src: 'images/MW-logo.png', alt: 'MeditationWise logo' },
+    title: "A personal model that learns one person's normal",
+    subtitle: 'Mandos · Health Frontier NYC Hackathon',
+    image: { src: 'images/story/mandos/hero-800.jpg', alt: "Mandos app screens: Today, Patterns and the doctor's brief" },
   },
 };
