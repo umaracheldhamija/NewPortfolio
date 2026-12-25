@@ -386,12 +386,12 @@
   },
 
   next: {
-    name: 'Kindred',
-    homeCard: 'kindred',
-    href: '/work/kindred/',
+    name: 'MeditationWise',
+    homeCard: 'meditationwise',
+    href: '/work/meditationwise/',
     story: true,
-    title: 'Securely training AI on private data',
-    subtitle: 'OpenMined · CMU Capstone',
-    image: { src: 'images/story/kindred/om-logo-800.jpg', alt: 'OpenMined logo and name' },
+    title: 'An app for finding meditation practices by need and tradition.',
+    subtitle: 'MeditationWise',
+    image: { src: 'images/MW-logo.png', alt: 'MeditationWise logo' },
   },
 };
